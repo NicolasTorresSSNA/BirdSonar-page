@@ -1,1 +1,90 @@
-blanco
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BirdSonar · Aves de Chile por su canto</title>
+  <meta name="description" content="Sube un audio MP3 y BirdSonar intentará identificar qué ave de Chile está cantando.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>BirdSonar</h1>
+      <p class="subtitle">Identificación de aves de Chile por su canto</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="about">
+      <h2>¿Qué es BirdSonar?</h2>
+      <p>
+        BirdSonar es un proyecto que entrena un modelo de inteligencia artificial dedicado a las
+        aves de Chile. Con solo una grabación del canto, el modelo intenta reconocer qué especie
+        lo está emitiendo.
+      </p>
+      <ol class="steps">
+        <li><strong>Audio</strong><span>Subes una grabación en MP3.</span></li>
+        <li><strong>Espectrograma</strong><span>El sonido se convierte en una “imagen” de frecuencias.</span></li>
+        <li><strong>Modelo</strong><span>La red analiza el patrón del canto.</span></li>
+        <li><strong>Especie</strong><span>Te mostramos el ave más probable.</span></li>
+      </ol>
+      <p class="muted">
+        Todo el análisis ocurre en tu navegador: el audio no se envía a ningún servidor.
+      </p>
+    </section>
+
+    <section class="card" id="upload">
+      <h2>Sube un canto</h2>
+
+      <div id="demo-banner" class="banner" hidden>
+        <strong>Modo demo:</strong> el modelo real aún no está integrado. Los resultados son
+        simulados para probar la interfaz.
+      </div>
+
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input id="file-input" type="file" accept=".mp3,audio/mpeg" hidden>
+        <span class="dropzone-icon" aria-hidden="true">🎵</span>
+        <span class="dropzone-text">Arrastra un archivo MP3 aquí o <u>haz clic para elegir</u></span>
+        <span class="dropzone-hint">Tamaño máximo: 20 MB</span>
+      </label>
+
+      <div id="file-info" class="file-info" hidden>
+        <p id="file-name" class="file-name"></p>
+        <audio id="audio-player" controls></audio>
+        <button id="analyze-btn" class="btn" type="button">Analizar canto</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <h2>Resultado</h2>
+      <div class="result-main">
+        <img id="result-img" class="result-img" alt="">
+        <div class="result-text">
+          <p class="result-label">El modelo cree que es:</p>
+          <h3 id="result-common"></h3>
+          <p id="result-scientific" class="scientific"></p>
+          <div class="confidence">
+            <div class="confidence-bar"><div id="result-bar" class="confidence-fill"></div></div>
+            <span id="result-confidence"></span>
+          </div>
+          <p id="result-credit" class="credit"></p>
+        </div>
+      </div>
+      <h4>Otras posibilidades</h4>
+      <ul id="alternatives" class="alternatives"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>BirdSonar · Proyecto de detección de cantos de aves de Chile.</p>
+      <p class="muted">Las imágenes actuales son ilustraciones provisorias.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

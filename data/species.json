@@ -1,0 +1,44 @@
+[
+  {
+    "id": "zonotrichia_capensis",
+    "commonName": "Chincol",
+    "scientificName": "Zonotrichia capensis",
+    "image": "assets/birds/zonotrichia_capensis.svg",
+    "imageCredit": "Ilustración provisoria"
+  },
+  {
+    "id": "turdus_falcklandii",
+    "commonName": "Zorzal",
+    "scientificName": "Turdus falcklandii",
+    "image": "assets/birds/turdus_falcklandii.svg",
+    "imageCredit": "Ilustración provisoria"
+  },
+  {
+    "id": "mimus_thenca",
+    "commonName": "Tenca",
+    "scientificName": "Mimus thenca",
+    "image": "assets/birds/mimus_thenca.svg",
+    "imageCredit": "Ilustración provisoria"
+  },
+  {
+    "id": "diuca_diuca",
+    "commonName": "Diuca",
+    "scientificName": "Diuca diuca",
+    "image": "assets/birds/diuca_diuca.svg",
+    "imageCredit": "Ilustración provisoria"
+  },
+  {
+    "id": "leistes_loyca",
+    "commonName": "Loica",
+    "scientificName": "Leistes loyca",
+    "image": "assets/birds/leistes_loyca.svg",
+    "imageCredit": "Ilustración provisoria"
+  },
+  {
+    "id": "vanellus_chilensis",
+    "commonName": "Queltehue",
+    "scientificName": "Vanellus chilensis",
+    "image": "assets/birds/vanellus_chilensis.svg",
+    "imageCredit": "Ilustración provisoria"
+  }
+]
