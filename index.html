@@ -3,88 +3,278 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BirdSonar · Aves de Chile por su canto</title>
-  <meta name="description" content="Sube un audio MP3 y BirdSonar intentará identificar qué ave de Chile está cantando.">
+  <title>BirdSonar · Identifica aves de Chile por su canto</title>
+  <meta name="description" content="BirdSonar usa inteligencia artificial para reconocer aves de Chile a partir de una grabación de su canto.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <h1>BirdSonar</h1>
-      <p class="subtitle">Identificación de aves de Chile por su canto</p>
+  <!-- Navegación -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio">
+        <img src="assets/img/logo-white.png" alt="" width="36" height="36">
+        <span>BirdSonar</span>
+      </a>
+      <div class="nav-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#aves">Aves</a>
+        <a href="#proyecto">Proyecto</a>
+        <a class="nav-cta" href="#probar">Probar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="inicio">
+    <div class="container hero-inner">
+      <p class="eyebrow">Bioacústica + inteligencia artificial</p>
+      <h1>Escucha la naturaleza de Chile.<br>Descubre quién canta.</h1>
+      <p class="hero-lead">
+        BirdSonar es un modelo de aprendizaje profundo entrenado para reconocer aves de Chile
+        a partir de su canto. Sube una grabación y el modelo te dirá qué especie está cantando.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#probar">Probar con un audio</a>
+        <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>100%</strong><span>en tu navegador</span></li>
+        <li><strong>MP3</strong><span>basta una grabación</span></li>
+        <li><strong>Chile</strong><span>modelo dedicado a nuestras aves</span></li>
+      </ul>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card" id="about">
-      <h2>¿Qué es BirdSonar?</h2>
-      <p>
-        BirdSonar es un proyecto que entrena un modelo de inteligencia artificial dedicado a las
-        aves de Chile. Con solo una grabación del canto, el modelo intenta reconocer qué especie
-        lo está emitiendo.
-      </p>
-      <ol class="steps">
-        <li><strong>Audio</strong><span>Subes una grabación en MP3.</span></li>
-        <li><strong>Espectrograma</strong><span>El sonido se convierte en una “imagen” de frecuencias.</span></li>
-        <li><strong>Modelo</strong><span>La red analiza el patrón del canto.</span></li>
-        <li><strong>Especie</strong><span>Te mostramos el ave más probable.</span></li>
-      </ol>
-      <p class="muted">
-        Todo el análisis ocurre en tu navegador: el audio no se envía a ningún servidor.
-      </p>
-    </section>
+  <main>
+    <!-- Cómo funciona -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark">Arquitectura</p>
+        <h2 class="section-title">Cómo funciona BirdSonar</h2>
+        <p class="section-lead">
+          Cada canto tiene una “huella” de frecuencias única. BirdSonar convierte el sonido en una
+          imagen, la analiza con una red neuronal y la compara con lo que aprendió de miles de
+          grabaciones de aves.
+        </p>
 
-    <section class="card" id="upload">
-      <h2>Sube un canto</h2>
+        <div class="pipeline">
+          <article class="step">
+            <figure class="step-media">
+              <img src="assets/img/paso-grabar.jpg" alt="Matorral y bosque esclerófilo en el Parque Nacional La Campana" loading="lazy">
+            </figure>
+            <div class="step-body">
+              <span class="step-num">01</span>
+              <h3>Captura del canto</h3>
+              <p>
+                Todo comienza con una grabación: desde un celular en un parque hasta una grabadora
+                autónoma en el bosque. Mientras más limpio el audio y más cerca el ave, mejor será
+                la identificación.
+              </p>
+            </div>
+          </article>
 
-      <div id="demo-banner" class="banner" hidden>
-        <strong>Modo demo:</strong> el modelo real aún no está integrado. Los resultados son
-        simulados para probar la interfaz.
-      </div>
+          <article class="step step-reverse">
+            <figure class="step-media step-media-dark">
+              <img src="assets/img/espectrograma-chincol.jpg" alt="Espectrograma real del canto de un Chincol" loading="lazy">
+            </figure>
+            <div class="step-body">
+              <span class="step-num">02</span>
+              <h3>Del sonido al espectrograma</h3>
+              <p>
+                El audio se transforma en un <strong>espectrograma</strong>: una imagen donde el eje
+                horizontal es el tiempo, el vertical la frecuencia y el brillo la intensidad. En la imagen,
+                el canto real de un Chincol: sus silbidos descendentes y su trino final se ven
+                claramente.
+              </p>
+            </div>
+          </article>
 
-      <label id="dropzone" class="dropzone" for="file-input">
-        <input id="file-input" type="file" accept=".mp3,audio/mpeg" hidden>
-        <span class="dropzone-icon" aria-hidden="true">🎵</span>
-        <span class="dropzone-text">Arrastra un archivo MP3 aquí o <u>haz clic para elegir</u></span>
-        <span class="dropzone-hint">Tamaño máximo: 20 MB</span>
-      </label>
+          <article class="step">
+            <figure class="step-media step-media-dark step-detect">
+              <img src="assets/img/espectrograma-chincol.jpg" alt="Espectrograma del Chincol con los patrones del canto destacados" loading="lazy">
+              <span class="detect-box" style="left:9.5%;top:45%;width:8.5%;height:19%"></span>
+              <span class="detect-box" style="left:18%;top:27%;width:9.5%;height:25%"></span>
+              <span class="detect-box" style="left:83%;top:45%;width:8.5%;height:19%"></span>
+              <span class="detect-box" style="left:91.5%;top:27%;width:7.5%;height:25%"></span>
+              <span class="detect-label" style="left:9.5%;top:17%">silbido + trino</span>
+              <span class="detect-label" style="left:79%;top:17%">se repite</span>
+            </figure>
+            <div class="step-body">
+              <span class="step-num">03</span>
+              <h3>Una red neuronal analiza los patrones</h3>
+              <p>
+                Una red neuronal convolucional recorre el espectrograma buscando formas
+                características: notas, trinos, silbidos y su ritmo. Fue entrenada con
+                grabaciones de aves de Chile para distinguir especies que suenan parecido.
+              </p>
+            </div>
+          </article>
 
-      <div id="file-info" class="file-info" hidden>
-        <p id="file-name" class="file-name"></p>
-        <audio id="audio-player" controls></audio>
-        <button id="analyze-btn" class="btn" type="button">Analizar canto</button>
-      </div>
-
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="card" id="result" hidden>
-      <h2>Resultado</h2>
-      <div class="result-main">
-        <img id="result-img" class="result-img" alt="">
-        <div class="result-text">
-          <p class="result-label">El modelo cree que es:</p>
-          <h3 id="result-common"></h3>
-          <p id="result-scientific" class="scientific"></p>
-          <div class="confidence">
-            <div class="confidence-bar"><div id="result-bar" class="confidence-fill"></div></div>
-            <span id="result-confidence"></span>
-          </div>
-          <p id="result-credit" class="credit"></p>
+          <article class="step step-reverse">
+            <figure class="step-media step-result">
+              <img src="assets/birds/zonotrichia_capensis.jpg" alt="Chincol posado en una rama" loading="lazy">
+              <div class="result-badge">
+                <span class="badge-name">Chincol</span>
+                <span class="badge-sci">Zonotrichia capensis</span>
+              </div>
+            </figure>
+            <div class="step-body">
+              <span class="step-num">04</span>
+              <h3>Identificación de la especie</h3>
+              <p>
+                El modelo entrega una lista de especies posibles con su nivel de confianza.
+                BirdSonar te muestra la más probable junto a su fotografía y otras alternativas.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
-      <h4>Otras posibilidades</h4>
-      <ul id="alternatives" class="alternatives"></ul>
+    </section>
+
+    <!-- Aves -->
+    <section class="section section-alt" id="aves">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark">Especies</p>
+        <h2 class="section-title">Aves que estamos enseñando al modelo</h2>
+        <p class="section-lead">
+          Comenzamos con especies comunes de Chile. La lista irá creciendo a medida que el modelo
+          aprenda nuevos cantos.
+        </p>
+        <div id="species-grid" class="species-grid"></div>
+      </div>
+    </section>
+
+    <!-- Probar -->
+    <section class="section" id="probar">
+      <div class="container narrow">
+        <p class="eyebrow eyebrow-dark">Pruébalo</p>
+        <h2 class="section-title">¿Quién está cantando?</h2>
+        <p class="section-lead">
+          Sube una grabación en MP3. El audio se procesa en tu propio navegador: no se envía a
+          ningún servidor.
+        </p>
+
+        <div id="demo-banner" class="banner" hidden>
+          <strong>Modo demo:</strong> el modelo real aún no está integrado. Los resultados son
+          simulados para probar la interfaz.
+        </div>
+
+        <div class="upload-card">
+          <label id="dropzone" class="dropzone" for="file-input">
+            <input id="file-input" type="file" accept=".mp3,audio/mpeg" hidden>
+            <img class="dropzone-logo" src="assets/img/logo-dark.png" alt="" width="64" height="64">
+            <span class="dropzone-text">Arrastra un archivo MP3 aquí o <u>haz clic para elegir</u></span>
+            <span class="dropzone-hint">Tamaño máximo: 20 MB</span>
+          </label>
+
+          <p class="sample-line">
+            ¿No tienes una grabación?
+            <button id="sample-btn" class="link-btn" type="button">Usa un canto de ejemplo (Chincol)</button>
+          </p>
+
+          <div id="file-info" class="file-info" hidden>
+            <p id="file-name" class="file-name"></p>
+            <audio id="audio-player" controls></audio>
+            <button id="analyze-btn" class="btn btn-primary" type="button">Analizar canto</button>
+          </div>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="result-card" id="result" hidden>
+          <div class="result-main">
+            <figure class="result-figure">
+              <img id="result-img" class="result-img" alt="">
+              <figcaption id="result-credit" class="credit"></figcaption>
+            </figure>
+            <div class="result-text">
+              <p class="result-label">El modelo cree que es:</p>
+              <h3 id="result-common"></h3>
+              <p id="result-scientific" class="scientific"></p>
+              <div class="confidence">
+                <div class="confidence-bar"><div id="result-bar" class="confidence-fill"></div></div>
+                <span id="result-confidence"></span>
+              </div>
+              <p id="result-note" class="result-note"></p>
+              <p class="result-links">
+                <a id="result-inat" href="#" target="_blank" rel="noopener">Ficha en iNaturalist</a>
+                <a id="result-wiki" href="#" target="_blank" rel="noopener" hidden>Wikipedia</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="sightings">
+            <div class="sightings-head">
+              <h4>Avistamientos recientes en Chile</h4>
+              <span id="sightings-total" class="sightings-total"></span>
+            </div>
+            <div id="sightings-map" class="sightings-map" role="img" aria-label="Mapa de avistamientos recientes en Chile"></div>
+            <ul id="sightings-list" class="sightings-list"></ul>
+            <p class="credit">
+              Datos de observaciones con grado de investigación de
+              <a id="sightings-link" href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>.
+            </p>
+          </div>
+
+          <h4>Otras posibilidades</h4>
+          <ul id="alternatives" class="alternatives"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyecto -->
+    <section class="section section-dark" id="proyecto">
+      <div class="container">
+        <p class="eyebrow">El proyecto</p>
+        <h2 class="section-title">Tecnología para escuchar y cuidar nuestras aves</h2>
+        <div class="cards">
+          <article class="info-card">
+            <h3>Ciencia ciudadana</h3>
+            <p>Cualquier persona con un celular puede grabar un canto y aprender qué ave lo emite.</p>
+          </article>
+          <article class="info-card">
+            <h3>Monitoreo y conservación</h3>
+            <p>Reconocer especies por su canto permite estudiar la biodiversidad sin perturbar a las aves.</p>
+          </article>
+          <article class="info-card">
+            <h3>Hecho para Chile</h3>
+            <p>Un modelo especializado en la avifauna local, desde el matorral central hasta la Patagonia.</p>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>BirdSonar · Proyecto de detección de cantos de aves de Chile.</p>
-      <p class="muted">Las imágenes actuales son ilustraciones provisorias.</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/logo-white.png" alt="" width="40" height="40">
+        <div>
+          <strong>BirdSonar</strong>
+          <p>Identificación de aves de Chile por su canto.</p>
+        </div>
+      </div>
+      <details class="credits">
+        <summary>Créditos de imágenes y audio</summary>
+        <ul>
+          <li>Portada: Torres del Paine, Los Cuernos — LBM1948, <a href="https://commons.wikimedia.org/wiki/File:Torres_del_Paine,_Los_Cuernos_10.jpg">Wikimedia Commons</a>, CC BY-SA 4.0</li>
+          <li>Matorral, P. N. La Campana — Mar del Sur, <a href="https://commons.wikimedia.org/wiki/File:Matorral_de_Puya_y_Echinopsis_chiloensis_Parque_Nacional_La_Campana.JPG">Wikimedia Commons</a>, CC BY-SA 4.0</li>
+          <li>Chincol, Zorzal, Loica y Queltehue — Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0</li>
+          <li>Tenca y Diuca — Polinova, Wikimedia Commons, CC BY-SA 4.0</li>
+          <li>En los resultados, la foto, el resumen y los avistamientos vienen de <a href="https://www.inaturalist.org">iNaturalist</a> (cada foto indica a su autor) y de Wikipedia. Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</li>
+          <li>Canto de ejemplo y espectrograma: Chincol, grabado en Ecuador — Niels Krabbe, <a href="https://commons.wikimedia.org/wiki/File:Zonotrichia_capensis_-_Rufous-collared_Sparrow_XC243294.mp3">xeno-canto XC243294</a>, CC BY-SA 4.0</li>
+        </ul>
+        <p>Licencia CC BY-SA 4.0: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">creativecommons.org/licenses/by-sa/4.0</a></p>
+      </details>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

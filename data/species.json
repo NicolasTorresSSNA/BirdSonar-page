@@ -1,44 +1,62 @@
 [
   {
     "id": "zonotrichia_capensis",
+    "inatTaxonId": 9183,
     "commonName": "Chincol",
     "scientificName": "Zonotrichia capensis",
-    "image": "assets/birds/zonotrichia_capensis.svg",
-    "imageCredit": "Ilustración provisoria"
+    "description": "Una de las aves más comunes de Chile. Su canto silbado se escucha tanto en ciudades como en el campo.",
+    "image": "assets/birds/zonotrichia_capensis.jpg",
+    "imageCredit": "Charles J. Sharp, CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Rufous-collared_sparrow_(Zonotrichia_capensis_chilensis)_Santiago.jpg"
   },
   {
     "id": "turdus_falcklandii",
+    "inatTaxonId": 12751,
     "commonName": "Zorzal",
     "scientificName": "Turdus falcklandii",
-    "image": "assets/birds/turdus_falcklandii.svg",
-    "imageCredit": "Ilustración provisoria"
+    "description": "Frecuente en parques y jardines, donde se le ve buscando lombrices en el pasto.",
+    "image": "assets/birds/turdus_falcklandii.jpg",
+    "imageCredit": "Charles J. Sharp, CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Austral_thrush_(Turdus_falcklandii_magellanicus)_Leona_Amarga.jpg"
   },
   {
     "id": "mimus_thenca",
+    "inatTaxonId": 14879,
     "commonName": "Tenca",
     "scientificName": "Mimus thenca",
-    "image": "assets/birds/mimus_thenca.svg",
-    "imageCredit": "Ilustración provisoria"
+    "description": "Ave endémica de Chile. Gran cantora, capaz de imitar los sonidos de otras especies.",
+    "image": "assets/birds/mimus_thenca.jpg",
+    "imageCredit": "Polinova, CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:ChileanMockingbird.jpg"
   },
   {
     "id": "diuca_diuca",
+    "inatTaxonId": 10489,
     "commonName": "Diuca",
     "scientificName": "Diuca diuca",
-    "image": "assets/birds/diuca_diuca.svg",
-    "imageCredit": "Ilustración provisoria"
+    "description": "Una de las primeras en cantar al amanecer. Habita zonas abiertas y matorrales.",
+    "image": "assets/birds/diuca_diuca.jpg",
+    "imageCredit": "Polinova, CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Diuca_Finch.jpg"
   },
   {
     "id": "leistes_loyca",
+    "inatTaxonId": 793313,
     "commonName": "Loica",
     "scientificName": "Leistes loyca",
-    "image": "assets/birds/leistes_loyca.svg",
-    "imageCredit": "Ilustración provisoria"
+    "description": "Inconfundible por su pecho rojo intenso. Vive en praderas y campos abiertos.",
+    "image": "assets/birds/leistes_loyca.jpg",
+    "imageCredit": "Charles J. Sharp, CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Long-tailed_meadowlark_(Leistes_loyca_loyca)_breeding_male_Leona_Amarga.jpg"
   },
   {
     "id": "vanellus_chilensis",
+    "inatTaxonId": 4867,
     "commonName": "Queltehue",
     "scientificName": "Vanellus chilensis",
-    "image": "assets/birds/vanellus_chilensis.svg",
-    "imageCredit": "Ilustración provisoria"
+    "description": "El ruidoso guardián de las praderas: su grito de alarma es uno de los sonidos más conocidos del campo chileno.",
+    "image": "assets/birds/vanellus_chilensis.jpg",
+    "imageCredit": "Charles J. Sharp, CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Southern_lapwing_(Vanellus_chilensis_chilensis)_Chiloe.jpg"
   }
 ]
