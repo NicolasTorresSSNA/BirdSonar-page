@@ -1,8 +1,8 @@
 """Predicción de referencia igual que el proyecto principal (nb 03 + arnés nb 04).
 
 BirdNET 2.4 vía `birdnet` 1.6 + LiteRT para los embeddings, lectura con soundfile,
-remuestreo a 48 kHz, cabeza lineal y puntaje = promedio de sigmoides entre ventanas
-de 3 s. Sirve para comprobar que la web (ONNX) da lo mismo.
+remuestreo a 48 kHz, cabeza lineal y puntaje = promedio entre ventanas de 3 s de la
+sigmoide o la softmax (según "activation" en head.json). Sirve para comprobar que la web (ONNX) da lo mismo.
 
 Uso:
     set BIRDNET_APP_DATA=D:/Proyectos/BirdSonar/modelos/base
@@ -32,11 +32,11 @@ def leer_audio(ruta: Path) -> np.ndarray:
     return y
 
 
-def cargar_cabeza(carpeta: Path) -> tuple[np.ndarray, np.ndarray, list[str]]:
+def cargar_cabeza(carpeta: Path) -> tuple[np.ndarray, np.ndarray, list[str], str]:
     meta = json.loads((carpeta / "head.json").read_text(encoding="utf-8"))
     raw = np.fromfile(carpeta / "head.bin", dtype="<f4")
     n, dim = meta["classes"], meta["dim"]
-    return raw[: n * dim].reshape(n, dim), raw[n * dim :], meta["labels"]
+    return raw[: n * dim].reshape(n, dim), raw[n * dim :], meta["labels"], meta.get("activation", "sigmoid")
 
 
 def main() -> None:
@@ -49,7 +49,7 @@ def main() -> None:
     import birdnet
 
     modelo = birdnet.load("acoustic", "2.4", "tf", library="litert")
-    W, b, etiquetas = cargar_cabeza(args.head)
+    W, b, etiquetas, activacion = cargar_cabeza(args.head)
 
     salida = {}
     for ruta in args.audios:
@@ -59,7 +59,11 @@ def main() -> None:
         # `birdnet` entrega vistas sobre memoria compartida.
         emb = np.array(res.embeddings[0], dtype=np.float32, copy=True)
         logits = emb @ W.T + b
-        probs = 1.0 / (1.0 + np.exp(-logits))
+        if activacion == "softmax":
+            z = np.exp(logits - logits.max(axis=1, keepdims=True))
+            probs = z / z.sum(axis=1, keepdims=True)
+        else:
+            probs = 1.0 / (1.0 + np.exp(-logits))
         puntaje = probs.mean(axis=0)
         orden = np.argsort(-puntaje)[:3]
         top = [(etiquetas[i], float(puntaje[i])) for i in orden]

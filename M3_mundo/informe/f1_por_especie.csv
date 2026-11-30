@@ -1,0 +1,71 @@
+especie,nombre_es,grupo,reales_ent,prueba,precision,recall,f1,f1_m1_app,dif_f1,prueba_no_vista,f1_no_vista
+Eugralla paradoxa,Churrín Grande,pocos ejemplos,35,7,1.0,1.0,1.0,1.0,0.0,,
+Molothrus bonariensis,Tordo Renegrido,criterio de trabajo,94,5,1.0,1.0,1.0,0.889,0.111,3,1.0
+Anthus correndera,Bisbita Correndera,criterio de trabajo,26,5,1.0,1.0,1.0,1.0,0.0,5,1.0
+Systellura longirostris,Chotacabras Ñañarca Grande,criterio de trabajo,70,5,1.0,1.0,1.0,1.0,0.0,,
+Strix rufipes,Cárabo Bataraz,criterio de trabajo,16,5,1.0,1.0,1.0,1.0,0.0,5,1.0
+Patagona gigas,Colibrí Gigante,pocos ejemplos,15,5,1.0,1.0,1.0,1.0,0.0,,
+Laterallus jamaicensis,Polluela Negruzca,criterio de trabajo,90,4,1.0,1.0,1.0,0.889,0.111,3,1.0
+Enicognathus ferrugineus,Cotorra Cachaña,pocos ejemplos,16,4,1.0,1.0,1.0,1.0,0.0,,
+Pteroptochos tarnii,Huet-Huet Gorjinegro,pocos ejemplos,19,4,1.0,1.0,1.0,1.0,0.0,3,1.0
+Mareca sibilatrix,Silbón Overo,pocos ejemplos,6,3,1.0,1.0,1.0,1.0,0.0,,
+Nothoprocta perdicaria,Tinamú Chileno,pocos ejemplos,1,3,1.0,1.0,1.0,1.0,0.0,,
+Colorhamphus parvirostris,Peutrén,pocos ejemplos,11,3,1.0,1.0,1.0,1.0,0.0,,
+Cyanoliseus patagonus,Loro Barranquero,pocos ejemplos,19,3,1.0,1.0,1.0,1.0,0.0,,
+Tringa melanoleuca,Archibebe Patigualdo Grande,criterio de trabajo,141,3,1.0,1.0,1.0,1.0,0.0,,
+Pygarrhichas albogularis,Picolezna Comesebo,pocos ejemplos,21,3,1.0,1.0,1.0,1.0,0.0,,
+Scelorchilus rubecula,Tapaculo Chucao,criterio de trabajo,49,15,0.938,1.0,0.968,0.938,0.03,4,1.0
+Larosterna inca,Charrán Inca,pocos ejemplos,4,12,1.0,0.917,0.957,1.0,-0.043,7,0.923
+Veniliornis lignarius,Pico Bataraz Grande,pocos ejemplos,16,9,0.9,1.0,0.947,0.889,0.058,,
+Aphrastura spinicauda,Rayadito Común,criterio de trabajo,52,9,0.9,1.0,0.947,0.947,0.0,6,1.0
+Enicognathus leptorhynchus,Cotorra Choroy,pocos ejemplos,9,8,1.0,0.875,0.933,0.933,0.0,,
+Callipepla californica,Colín de California,criterio de trabajo,99,7,0.875,1.0,0.933,0.933,0.0,,
+Curaeus curaeus,Tordo Patagón,criterio de trabajo,39,28,0.9,0.964,0.931,0.893,0.038,4,1.0
+Scytalopus magellanicus,Churrín Magallánico,pocos ejemplos,28,7,1.0,0.857,0.923,0.923,0.0,,
+Parabuteo unicinctus,Busardo Mixto,criterio de trabajo,23,6,1.0,0.833,0.909,0.909,0.0,,
+Upucerthia saturatior,Bandurrita Saturada,pocos ejemplos,7,6,1.0,0.833,0.909,0.909,0.0,4,0.857
+Scytalopus fuscus,Churrín Sombrío,criterio de trabajo,15,11,1.0,0.818,0.9,0.9,0.0,8,0.933
+Anairetes parulus,Cachudito Piquinegro,pocos ejemplos,37,11,1.0,0.818,0.9,0.857,0.043,,
+Diuca diuca,Diuca Común,criterio de trabajo,24,9,0.818,1.0,0.9,0.889,0.011,5,1.0
+Spinus barbatus,Jilguero Golinegro,criterio de trabajo,17,13,0.857,0.923,0.889,0.923,-0.034,5,0.727
+Agelasticus thilius,Varillero Aliamarillo,criterio de trabajo,26,10,1.0,0.8,0.889,0.889,0.0,,
+Glaucidium nana,Mochuelo Patagón,criterio de trabajo,31,9,0.889,0.889,0.889,0.889,0.0,3,1.0
+Milvago chimango,Caracara Chimango,pocos ejemplos,38,5,1.0,0.8,0.889,0.667,0.222,,
+Sephanoides sephaniodes,Colibrí Austral,pocos ejemplos,19,13,0.917,0.846,0.88,0.917,-0.037,5,0.75
+Pteroptochos megapodius,Huet-Huet Turca,criterio de trabajo,40,12,0.846,0.917,0.88,0.8,0.08,,
+Pardirallus sanguinolentus,Rascón Gallineta,criterio de trabajo,54,9,1.0,0.778,0.875,0.875,0.0,,
+Vanellus chilensis,Avefría Tero,criterio de trabajo,127,8,1.0,0.75,0.857,0.857,0.0,3,0.8
+Cinclodes patagonicus,Remolinera Araucana,pocos ejemplos,15,4,1.0,0.75,0.857,0.857,0.0,,
+Theristicus melanopis,Bandurria Austral,pocos ejemplos,10,3,0.75,1.0,0.857,0.75,0.107,,
+Pseudasthenes humicola,Canastero Colinegro,pocos ejemplos,13,26,0.952,0.769,0.851,0.894,-0.043,,
+Ixobrychus involucris,Avetorillo Listado,pocos ejemplos,10,7,1.0,0.714,0.833,0.6,0.233,6,0.8
+Geositta rufipennis,Minero Rojizo,pocos ejemplos,15,5,0.714,1.0,0.833,0.909,-0.076,,
+Turdus falcklandii,Zorzal Patagón,criterio de trabajo,89,19,0.773,0.895,0.829,0.864,-0.035,7,0.8
+Scelorchilus albicollis,Tapaculo Gorjiblanco,pocos ejemplos,13,12,0.9,0.75,0.818,0.857,-0.039,,
+Sylviorthorhynchus desmurii,Tijeral Colilargo,pocos ejemplos,28,9,1.0,0.667,0.8,0.875,-0.075,6,0.909
+Ochetorhynchus melanurus,Chiricoca,pocos ejemplos,8,6,1.0,0.667,0.8,0.667,0.133,,
+Campephilus magellanicus,Picamaderos de Magallanes,pocos ejemplos,10,5,0.8,0.8,0.8,0.6,0.2,,
+Podiceps major,Somormujo Macachón,pocos ejemplos,22,3,1.0,0.667,0.8,0.0,0.8,,
+Geranoaetus melanoleucus,Águila Mora,pocos ejemplos,16,3,1.0,0.667,0.8,0.8,0.0,,
+Troglodytes aedon,Chochín Criollo Sureño,criterio de trabajo,100,38,1.0,0.658,0.794,0.794,0.0,15,0.929
+Leptasthenura aegithaloides,Tijeral Colinegro,pocos ejemplos,25,14,0.786,0.786,0.786,0.786,0.0,,
+Elaenia chilensis,Fiofío Crestiblanco,criterio de trabajo,57,11,0.75,0.818,0.783,0.833,-0.05,,
+Mimus thenca,Sinsonte Tenca,criterio de trabajo,16,7,0.833,0.714,0.769,0.857,-0.088,,
+Rhopospina fruticeti,Yal Pechinegro,criterio de trabajo,27,6,0.714,0.833,0.769,0.769,0.0,,
+Myiopsitta monachus,Perico Monje Argentino,criterio de trabajo,118,5,0.625,1.0,0.769,0.769,0.0,4,0.8
+Larus dominicanus,Gaviota Cocinera,criterio de trabajo,36,8,0.75,0.75,0.75,0.778,-0.028,,
+Phegornis mitchellii,Chorlitejo Cordillerano,pocos ejemplos,3,5,1.0,0.6,0.75,0.571,0.179,,
+Ardenna creatopus,Pardela Patirrosa,pocos ejemplos,9,4,0.75,0.75,0.75,0.4,0.35,,
+Phleocryptes melanops,Junquero,criterio de trabajo,40,4,0.75,0.75,0.75,0.889,-0.139,,
+Pyrope pyrope,Diucón,pocos ejemplos,16,7,1.0,0.571,0.727,0.6,0.127,,
+Zonotrichia capensis,Chingolo Común,criterio de trabajo,123,16,1.0,0.562,0.72,0.788,-0.068,13,0.632
+Leistes loyca,Loica Común,criterio de trabajo,27,11,0.857,0.545,0.667,0.727,-0.06,7,0.833
+Phrygilus gayi,Yal Cabecigrís,pocos ejemplos,19,7,0.625,0.714,0.667,0.667,0.0,4,0.667
+Podilymbus podiceps,Zampullín Picogrueso,criterio de trabajo,58,4,1.0,0.5,0.667,0.571,0.096,,
+Phrygilus patagonicus,Yal Patagón,pocos ejemplos,17,7,0.571,0.571,0.571,0.571,0.0,,
+Bubo magellanicus,Búho Magallánico,criterio de trabajo,17,3,0.5,0.667,0.571,0.4,0.171,,
+Sicalis luteola,Chirigüe Sabanero,criterio de trabajo,81,3,0.5,0.667,0.571,0.571,0.0,3,0.571
+Geranoaetus polyosoma,Busardo Dorsirrojo,pocos ejemplos,7,3,1.0,0.333,0.5,0.5,0.0,3,0.5
+Gallinago magellanica,Agachadiza Magallánica,pocos ejemplos,6,3,1.0,0.333,0.5,0.5,0.0,,
+Asthenes modesta,Canastero Pálido,pocos ejemplos,19,4,0.333,0.25,0.286,0.286,0.0,,
+Cistothorus platensis,Cucarachero Sabanero,criterio de trabajo,129,4,0.2,0.25,0.222,0.222,0.0,4,0.4

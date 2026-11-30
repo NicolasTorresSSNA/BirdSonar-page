@@ -1,0 +1,5 @@
+modelo,conjunto,grabaciones,especies,top1,top3,f1_macro,precision_macro,exactitud_balanceada
+M1-app,no_vista,145,27,0.8345,0.931,0.8501,0.9346,0.8217
+M3-Mundo+,no_vista,145,27,0.7931,0.9379,0.8456,0.9475,0.8036
+M1-app,completa,555,70,0.8054,0.9189,0.8005,0.8613,0.7814
+M3-Mundo+,completa,555,70,0.8108,0.9171,0.8332,0.8896,0.8084

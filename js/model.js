@@ -7,7 +7,7 @@
 //
 // Igual que el proyecto principal (nb 03 + arnés nb 04): ventanas de 3 s a 48 kHz sin
 // solapamiento (la última se rellena con silencio), embedding de 1024 valores por ventana,
-// logits = E·Wᵀ + b, sigmoide y promedio entre ventanas.
+// logits = E·Wᵀ + b, sigmoide o softmax por ventana (según head.json) y promedio entre ventanas.
 //
 // Para cambiar de cabeza (M2/M3) basta con regenerar model/head/ con tools/export_head.py.
 
@@ -20,7 +20,7 @@ const CACHE_NAME = "birdsonar-modelo-v1";
 const BATCH = 4;
 
 export const MODEL_INFO = {
-  name: "M1-app · BirdNET 2.4 + Lista Chile",
+  name: "M3-Mundo+ · BirdNET 2.4",
   sampleRate: 48000,
   windowSamples: 144000,
   isDemo: false,
@@ -46,8 +46,9 @@ async function doLoad(onProgress) {
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
 
   const [headMeta, headBin, backbone] = await Promise.all([
-    fetch(HEAD_URL + "head.json").then(okJson),
-    fetch(HEAD_URL + "head.bin").then(okBuffer),
+    // no-cache: revalida con el servidor para que una cabeza nueva se vea de inmediato.
+    fetch(HEAD_URL + "head.json", { cache: "no-cache" }).then(okJson),
+    fetch(HEAD_URL + "head.bin", { cache: "no-cache" }).then(okBuffer),
     fetchWithProgress(BACKBONE_URL, onProgress),
   ]);
 
@@ -82,6 +83,8 @@ export async function predict(samples, sampleRate, onProgress = () => {}) {
   const nWin = Math.max(1, Math.ceil(samples.length / win));
   const { W, b, classes, dim } = head;
   const sum = new Float64Array(classes);
+  const logits = new Float64Array(classes);
+  const softmax = head.meta.activation === "softmax";
   const inName = session.inputNames[0];
   const outName = session.outputNames[0];
 
@@ -101,7 +104,16 @@ export async function predict(samples, sampleRate, onProgress = () => {}) {
         let z = b[c];
         const row = c * dim;
         for (let k = 0; k < dim; k++) z += e[k] * W[row + k];
-        sum[c] += 1 / (1 + Math.exp(-z));
+        logits[c] = z;
+      }
+      if (softmax) {
+        let max = -Infinity;
+        for (let c = 0; c < classes; c++) if (logits[c] > max) max = logits[c];
+        let total = 0;
+        for (let c = 0; c < classes; c++) total += (logits[c] = Math.exp(logits[c] - max));
+        for (let c = 0; c < classes; c++) sum[c] += logits[c] / total;
+      } else {
+        for (let c = 0; c < classes; c++) sum[c] += 1 / (1 + Math.exp(-logits[c]));
       }
     }
     onProgress(Math.min(start + n, nWin), nWin);

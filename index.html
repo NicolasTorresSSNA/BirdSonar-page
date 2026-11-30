@@ -44,8 +44,8 @@
       </div>
       <ul class="hero-stats">
         <li><strong>100%</strong><span>en tu navegador</span></li>
-        <li><strong>233</strong><span>especies de la Lista Chile</span></li>
-        <li><strong>83 %</strong><span>de acierto en grabaciones nuevas</span></li>
+        <li><strong>297</strong><span>especies de la Lista Chile</span></li>
+        <li><strong>81 %</strong><span>de acierto en grabaciones de prueba</span></li>
       </ul>
     </div>
   </header>
@@ -110,8 +110,8 @@
               <p>
                 Una red neuronal convolucional (BirdNET 2.4, del Cornell Lab y la TU Chemnitz)
                 recorre el espectrograma de cada tramo de 3 segundos y lo resume en 1.024
-                números. Sobre ese resumen, nuestra cabeza de clasificación decide entre las
-                233 especies de la Lista Chile.
+                números. Sobre ese resumen, una cabeza de clasificación entrenada por nosotros
+                decide entre las 297 especies de la Lista Chile.
               </p>
             </div>
           </article>
@@ -144,7 +144,7 @@
         <p class="eyebrow eyebrow-dark">Especies</p>
         <h2 class="section-title">Algunas de las aves que reconoce</h2>
         <p class="section-lead">
-          El modelo distingue 233 especies de la Lista Chile, desde las más comunes de la ciudad
+          El modelo distingue 297 especies de la Lista Chile, desde las más comunes de la ciudad
           hasta aves del altiplano y la Patagonia. Estas son algunas de ellas.
         </p>
         <div id="species-grid" class="species-grid"></div>
@@ -254,18 +254,19 @@
 
         <div class="model-card">
           <div class="model-card-text">
-            <p class="eyebrow">Modelo actual · versión provisoria</p>
-            <h3>M1-app: BirdNET 2.4 + Lista Chile</h3>
+            <p class="eyebrow">Modelo final</p>
+            <h3>M3-Mundo+: BirdNET 2.4 + cabeza propia</h3>
             <p>
-              Usamos la red BirdNET 2.4 para extraer las características del canto y la acotamos a
-              las 233 especies de la Lista Chile. Es nuestra línea base: estamos entrenando una
-              cabeza de clasificación propia que la reemplazará.
+              BirdNET 2.4 extrae las características del canto y, sobre ellas, una cabeza de
+              clasificación entrenada por nosotros elige entre 297 especies de la Lista Chile.
+              La entrenamos con grabaciones de Chile y del resto del mundo, más cantos sintéticos
+              para las especies que tienen pocas grabaciones.
             </p>
           </div>
           <dl class="model-metrics">
-            <div><dt>83,4 %</dt><dd>acierto top‑1 en 145 grabaciones de prueba no vistas (27 especies)</dd></div>
-            <div><dt>93,1 %</dt><dd>la especie correcta está entre las 3 primeras</dd></div>
-            <div><dt>80,5 %</dt><dd>acierto top‑1 en la prueba completa (555 grabaciones, 70 especies)</dd></div>
+            <div><dt>81,1 %</dt><dd>acierto top‑1 en la prueba completa (555 grabaciones, 70 especies)</dd></div>
+            <div><dt>91,7 %</dt><dd>la especie correcta está entre las 3 primeras</dd></div>
+            <div><dt>79,3 %</dt><dd>acierto top‑1 en 145 grabaciones de prueba no vistas (27 especies)</dd></div>
           </dl>
         </div>
       </div>

@@ -1,0 +1,94 @@
+especie,nombre_es,pred1_xc,nombre_es_pred,grabaciones,clase_B_nueva,mismo_genero
+Pseudasthenes humicola,Canastero Colinegro,Asthenes arequipae,Canastero de Arequipa,4,True,False
+Troglodytes aedon,Chochín Criollo Sureño,Cistothorus platensis,Cucarachero Sabanero,4,False,False
+Phrygilus patagonicus,Yal Patagón,Phrygilus gayi,Yal Cabecigrís,3,False,True
+Leistes loyca,Loica Común,Rhopospina fruticeti,Yal Pechinegro,2,False,False
+Phrygilus gayi,Yal Cabecigrís,Phrygilus patagonicus,Yal Patagón,2,False,True
+Troglodytes aedon,Chochín Criollo Sureño,Pseudocolopteryx citreola,Doradito Limón,2,False,False
+Zonotrichia capensis,Chingolo Común,Spinus barbatus,Jilguero Golinegro,2,False,False
+Agelasticus thilius,Varillero Aliamarillo,Elaenia chilensis,Fiofío Crestiblanco,1,False,False
+Agelasticus thilius,Varillero Aliamarillo,Leistes loyca,Loica Común,1,False,False
+Anairetes parulus,Cachudito Piquinegro,Aphrastura spinicauda,Rayadito Común,1,False,False
+Anairetes parulus,Cachudito Piquinegro,Asthenes modesta,Canastero Pálido,1,False,False
+Ardenna creatopus,Pardela Patirrosa,Myiopsitta monachus,Perico Monje Argentino,1,False,False
+Asthenes modesta,Canastero Pálido,Charadrius collaris,Chorlitejo de Azara,1,False,False
+Asthenes modesta,Canastero Pálido,Cinclodes albiventris,Remolinera Común Meridional,1,False,False
+Asthenes modesta,Canastero Pálido,Leptasthenura aegithaloides,Tijeral Colinegro,1,False,False
+Bubo magellanicus,Búho Magallánico,Campephilus magellanicus,Picamaderos de Magallanes,1,False,False
+Campephilus magellanicus,Picamaderos de Magallanes,Bubo magellanicus,Búho Magallánico,1,False,False
+Cinclodes patagonicus,Remolinera Araucana,Chroicocephalus maculipennis,Gaviota Cahuil,1,False,False
+Cistothorus platensis,Cucarachero Sabanero,Asthenes modesta,Canastero Pálido,1,False,False
+Cistothorus platensis,Cucarachero Sabanero,Geositta antarctica,Minero Austral,1,False,False
+Cistothorus platensis,Cucarachero Sabanero,Sicalis luteola,Chirigüe Sabanero,1,False,False
+Curaeus curaeus,Tordo Patagón,Turdus falcklandii,Zorzal Patagón,1,False,False
+Elaenia chilensis,Fiofío Crestiblanco,Elaenia albiceps,Fiofío Crestiblanco,1,False,True
+Elaenia chilensis,Fiofío Crestiblanco,Larus dominicanus,Gaviota Cocinera,1,False,False
+Enicognathus leptorhynchus,Cotorra Choroy,Leucophaeus scoresbii,Gaviota Patagona,1,True,False
+Gallinago magellanica,Agachadiza Magallánica,Cathartes aura,Aura Gallipavo,1,False,False
+Gallinago magellanica,Agachadiza Magallánica,Pseudocolopteryx citreola,Doradito Limón,1,False,False
+Geranoaetus melanoleucus,Águila Mora,Pteroptochos castaneus,Huet-Huet Gorjicastaño,1,False,False
+Geranoaetus polyosoma,Busardo Dorsirrojo,Tachycineta leucopyga,Golondrina Chilena,1,False,False
+Geranoaetus polyosoma,Busardo Dorsirrojo,Turdus falcklandii,Zorzal Patagón,1,False,False
+Glaucidium nana,Mochuelo Patagón,Leptasthenura aegithaloides,Tijeral Colinegro,1,False,False
+Ixobrychus involucris,Avetorillo Listado,Megaceryle torquata,Martín Gigante Neotropical,1,False,False
+Ixobrychus involucris,Avetorillo Listado,Myiopsitta monachus,Perico Monje Argentino,1,False,False
+Larosterna inca,Charrán Inca,Ardenna grisea,Pardela Sombría,1,False,False
+Larus dominicanus,Gaviota Cocinera,Ardenna creatopus,Pardela Patirrosa,1,False,False
+Larus dominicanus,Gaviota Cocinera,Chroicocephalus maculipennis,Gaviota Cahuil,1,False,False
+Leistes loyca,Loica Común,Curaeus curaeus,Tordo Patagón,1,False,False
+Leistes loyca,Loica Común,Pseudasthenes humicola,Canastero Colinegro,1,False,False
+Leistes loyca,Loica Común,Sicalis luteola,Chirigüe Sabanero,1,False,False
+Leptasthenura aegithaloides,Tijeral Colinegro,Curaeus curaeus,Tordo Patagón,1,False,False
+Leptasthenura aegithaloides,Tijeral Colinegro,Melanodera xanthogramma,Yal Cejiamarillo,1,False,False
+Leptasthenura aegithaloides,Tijeral Colinegro,Passer domesticus,Gorrión Común,1,False,False
+Milvago chimango,Caracara Chimango,Scelorchilus rubecula,Tapaculo Chucao,1,False,False
+Mimus thenca,Sinsonte Tenca,Diuca diuca,Diuca Común,1,False,False
+Mimus thenca,Sinsonte Tenca,Mimus triurus,Sinsonte Trescolas,1,False,True
+Ochetorhynchus melanurus,Chiricoca,Bubulcus ibis,Garcilla Bueyera Occidental,1,False,False
+Ochetorhynchus melanurus,Chiricoca,Sicalis lebruni,Chirigüe Austral,1,False,False
+Parabuteo unicinctus,Busardo Mixto,Thalassarche melanophris,Albatros Ojeroso,1,False,False
+Pardirallus sanguinolentus,Rascón Gallineta,Charadrius vociferus,Chorlitejo Culirrojo,1,False,False
+Pardirallus sanguinolentus,Rascón Gallineta,Pseudocolopteryx citreola,Doradito Limón,1,False,False
+Phegornis mitchellii,Chorlitejo Cordillerano,Elaenia chilensis,Fiofío Crestiblanco,1,False,False
+Phegornis mitchellii,Chorlitejo Cordillerano,Veniliornis lignarius,Pico Bataraz Grande,1,False,False
+Phleocryptes melanops,Junquero,Tachuris rubrigastra,Sietecolores,1,False,False
+Podiceps major,Somormujo Macachón,Larus belcheri,Gaviota Simeón,1,True,False
+Podilymbus podiceps,Zampullín Picogrueso,Pteroptochos megapodius,Huet-Huet Turca,1,False,False
+Podilymbus podiceps,Zampullín Picogrueso,Theristicus melanopis,Bandurria Austral,1,False,False
+Pseudasthenes humicola,Canastero Colinegro,Cinclodes albiventris,Remolinera Común Meridional,1,False,False
+Pseudasthenes humicola,Canastero Colinegro,Leptasthenura aegithaloides,Tijeral Colinegro,1,False,False
+Pteroptochos megapodius,Huet-Huet Turca,Turdus falcklandii,Zorzal Patagón,1,False,False
+Pyrope pyrope,Diucón,Anairetes reguloides,Cachudito Crestiblanco,1,False,False
+Pyrope pyrope,Diucón,Colibri coruscans,Colibrí Rutilante,1,False,False
+Pyrope pyrope,Diucón,Pelecanoides magellani,Potoyunco Magallánico,1,True,False
+Rhopospina fruticeti,Yal Pechinegro,Bubo magellanicus,Búho Magallánico,1,False,False
+Scelorchilus albicollis,Tapaculo Gorjiblanco,Accipiter chilensis,Gavilán Chileno,1,False,False
+Scelorchilus albicollis,Tapaculo Gorjiblanco,Pteroptochos megapodius,Huet-Huet Turca,1,False,False
+Scelorchilus albicollis,Tapaculo Gorjiblanco,Sephanoides sephaniodes,Colibrí Austral,1,False,False
+Scytalopus fuscus,Churrín Sombrío,Geositta rufipennis,Minero Rojizo,1,False,False
+Scytalopus fuscus,Churrín Sombrío,Larus dominicanus,Gaviota Cocinera,1,False,False
+Scytalopus magellanicus,Churrín Magallánico,Oreotrochilus leucopleurus,Colibrí Cordillerano,1,False,False
+Sephanoides sephaniodes,Colibrí Austral,Myiopsitta monachus,Perico Monje Argentino,1,False,False
+Sephanoides sephaniodes,Colibrí Austral,Turdus falcklandii,Zorzal Patagón,1,False,False
+Sicalis luteola,Chirigüe Sabanero,Tachycineta leucopyga,Golondrina Chilena,1,False,False
+Spinus barbatus,Jilguero Golinegro,Scelorchilus albicollis,Tapaculo Gorjiblanco,1,False,False
+Sylviorthorhynchus desmurii,Tijeral Colilargo,Glaucidium nana,Mochuelo Patagón,1,False,False
+Sylviorthorhynchus desmurii,Tijeral Colilargo,Turdus falcklandii,Zorzal Patagón,1,False,False
+Sylviorthorhynchus desmurii,Tijeral Colilargo,Upucerthia validirostris,Bandurrita Ocrácea,1,False,False
+Troglodytes aedon,Chochín Criollo Sureño,Callipepla californica,Colín de California,1,False,False
+Troglodytes aedon,Chochín Criollo Sureño,Caracara plancus,Caracara Carancho,1,False,False
+Troglodytes aedon,Chochín Criollo Sureño,Curaeus curaeus,Tordo Patagón,1,False,False
+Troglodytes aedon,Chochín Criollo Sureño,Diuca diuca,Diuca Común,1,False,False
+Troglodytes aedon,Chochín Criollo Sureño,Geositta rufipennis,Minero Rojizo,1,False,False
+Troglodytes aedon,Chochín Criollo Sureño,Phrygilus patagonicus,Yal Patagón,1,False,False
+Troglodytes aedon,Chochín Criollo Sureño,Phytotoma rara,Cortarramas Chileno,1,False,False
+Turdus falcklandii,Zorzal Patagón,Elaenia chilensis,Fiofío Crestiblanco,1,False,False
+Turdus falcklandii,Zorzal Patagón,Turdus chiguanco,Mirlo Chiguanco,1,False,True
+Upucerthia saturatior,Bandurrita Saturada,Upucerthia validirostris,Bandurrita Ocrácea,1,False,True
+Vanellus chilensis,Avefría Tero,Mimus thenca,Sinsonte Tenca,1,False,False
+Vanellus chilensis,Avefría Tero,Phleocryptes melanops,Junquero,1,False,False
+Zonotrichia capensis,Chingolo Común,Anas flavirostris,Cerceta Barcina,1,False,False
+Zonotrichia capensis,Chingolo Común,Asthenes anthoides,Canastero Austral,1,False,False
+Zonotrichia capensis,Chingolo Común,Hymenops perspicillatus,Viudita Picoplata,1,False,False
+Zonotrichia capensis,Chingolo Común,Pseudocolopteryx citreola,Doradito Limón,1,False,False
+Zonotrichia capensis,Chingolo Común,Sicalis auriventris,Chirigüe Grande,1,False,False

@@ -1,0 +1,4 @@
+modelo,clases,config,sinteticos,val_top1,val_f1,no_vista_top1,no_vista_f1,completa_top1,completa_f1,criterio_top1,pocos_ejemplos_top1,grupo_B_M3mas_top1
+M2-Mundo (notebook 07),261,"λ 0.01, con_ave, 7 ép.",0,0.857,0.869,0.8207,0.8678,0.8,0.8141,0.817,0.778,0.688
+control sin sintéticos,297,"λ 0.01, con_ave, 1 ép.",0,0.863,0.885,0.8069,0.8479,0.7964,0.8174,0.808,0.782,0.708
+M3-Mundo+,297,"λ 0.1, todas, 2 ép.",14557,0.863,0.884,0.7931,0.8456,0.8108,0.8332,0.824,0.794,0.729
