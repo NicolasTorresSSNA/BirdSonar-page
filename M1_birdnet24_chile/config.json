@@ -1,0 +1,23 @@
+{
+  "experimento": "M1",
+  "modelo_base": "BirdNET 2.4 (TFLite FP32, paquete birdnet 1.6)",
+  "variante_oficial": "lista_app (modelo a batir, decisión del equipo del 28 nov)",
+  "variantes": {
+    "lista_app": {
+      "cabeza": "cabeza_lista_app.npz",
+      "clases": 233,
+      "criterio": "clases de 2.4 de las especies de la Lista Chile (en_lista_chile)"
+    },
+    "filtro_chile": {
+      "cabeza": "cabeza_filtro_chile.npz",
+      "clases": 751,
+      "criterio": "geomodelo 2.4, puntaje >= 0.03 en alguna celda de 0.25° de Chile y alguna semana",
+      "uso": "referencia; detector de ventanas con ave en los notebooks 07-09"
+    }
+  },
+  "agregacion": "media",
+  "ventana_s": 3,
+  "division": "manifest_descarga.csv (26 nov, por grabador, 70/15/15 en minutos)",
+  "entrenamiento": "ninguno",
+  "licencia_pesos": "CC BY-NC-SA 4.0 (BirdNET 2.4)"
+}

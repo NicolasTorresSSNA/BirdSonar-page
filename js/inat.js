@@ -36,9 +36,30 @@ export async function getTaxon(taxonId) {
     photo: photo && {
       url: photo.medium_url.replace("/medium.", "/large."),
       attribution: photo.attribution,
+      license: photo.license_code,
     },
+    scientificName: t.name,
     url: `https://www.inaturalist.org/taxa/${t.id}`,
   };
+}
+
+// Busca una especie por nombre científico y devuelve lo mismo que getTaxon.
+// Usa el nombre común preferido en Chile (p. ej. "Chincol") y la foto por defecto.
+export async function findTaxonByName(scientificName) {
+  const params = new URLSearchParams({
+    q: scientificName,
+    rank: "species",
+    is_active: "true",
+    locale: "es",
+    preferred_place_id: CHILE_PLACE_ID,
+    per_page: 10,
+  });
+  const data = await getJson(`${API}/taxa?${params}`);
+  const results = data.results || [];
+  const exact = results.find((t) => t.name.toLowerCase() === scientificName.toLowerCase());
+  const t = exact || results.find((t) => t.iconic_taxon_name === "Aves") || null;
+  if (!t) return null;
+  return getTaxon(t.id);
 }
 
 // Avistamientos recientes con grado de investigación en Chile (con coordenadas).

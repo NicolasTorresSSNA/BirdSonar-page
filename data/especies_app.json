@@ -1,0 +1,1420 @@
+{
+ "Accipiter bicolor_Bicolored Hawk": [
+  {
+   "sci": "Accipiter chilensis",
+   "es": "Gavilán Chileno"
+  }
+ ],
+ "Aeronautes andecolus_Andean Swift": [
+  {
+   "sci": "Aeronautes andecolus",
+   "es": "Vencejo Andino"
+  }
+ ],
+ "Agelasticus thilius_Yellow-winged Blackbird": [
+  {
+   "sci": "Agelasticus thilius",
+   "es": "Varillero Aliamarillo"
+  }
+ ],
+ "Agriornis montanus_Black-billed Shrike-Tyrant": [
+  {
+   "sci": "Agriornis montanus",
+   "es": "Gaucho Serrano"
+  }
+ ],
+ "Anairetes flavirostris_Yellow-billed Tit-Tyrant": [
+  {
+   "sci": "Anairetes flavirostris",
+   "es": "Cachudito Piquiamarillo"
+  }
+ ],
+ "Anairetes parulus_Tufted Tit-Tyrant": [
+  {
+   "sci": "Anairetes parulus",
+   "es": "Cachudito Piquinegro"
+  }
+ ],
+ "Anairetes reguloides_Pied-crested Tit-Tyrant": [
+  {
+   "sci": "Anairetes reguloides",
+   "es": "Cachudito Crestiblanco"
+  }
+ ],
+ "Anas flavirostris_Yellow-billed Teal": [
+  {
+   "sci": "Anas flavirostris",
+   "es": "Cerceta Barcina"
+  }
+ ],
+ "Anas georgica_Yellow-billed Pintail": [
+  {
+   "sci": "Anas georgica",
+   "es": "Ánade Maicero"
+  }
+ ],
+ "Anthus correndera_Correndera Pipit": [
+  {
+   "sci": "Anthus correndera",
+   "es": "Bisbita Correndera"
+  }
+ ],
+ "Anthus hellmayri_Hellmayr's Pipit": [
+  {
+   "sci": "Anthus hellmayri",
+   "es": "Bisbita Pálido"
+  }
+ ],
+ "Aphrastura spinicauda_Thorn-tailed Rayadito": [
+  {
+   "sci": "Aphrastura spinicauda",
+   "es": "Rayadito Común"
+  }
+ ],
+ "Aptenodytes patagonicus_King Penguin": [
+  {
+   "sci": "Aptenodytes patagonicus",
+   "es": "Pingüino Rey"
+  }
+ ],
+ "Ardea alba_Great Egret": [
+  {
+   "sci": "Ardea alba",
+   "es": "Garceta Grande"
+  }
+ ],
+ "Ardea cocoi_Cocoi Heron": [
+  {
+   "sci": "Ardea cocoi",
+   "es": "Garza Cuca"
+  }
+ ],
+ "Ardenna creatopus_Pink-footed Shearwater": [
+  {
+   "sci": "Ardenna creatopus",
+   "es": "Pardela Patirrosa"
+  }
+ ],
+ "Ardenna grisea_Sooty Shearwater": [
+  {
+   "sci": "Ardenna grisea",
+   "es": "Pardela Sombría"
+  }
+ ],
+ "Asio flammeus_Short-eared Owl": [
+  {
+   "sci": "Asio flammeus",
+   "es": "Búho Campestre"
+  }
+ ],
+ "Asthenes anthoides_Austral Canastero": [
+  {
+   "sci": "Asthenes anthoides",
+   "es": "Canastero Austral"
+  }
+ ],
+ "Asthenes dorbignyi_Creamy-breasted Canastero": [
+  {
+   "sci": "Asthenes arequipae",
+   "es": "Canastero de Arequipa"
+  }
+ ],
+ "Asthenes modesta_Cordilleran Canastero": [
+  {
+   "sci": "Asthenes modesta",
+   "es": "Canastero Pálido"
+  }
+ ],
+ "Asthenes pudibunda_Canyon Canastero": [
+  {
+   "sci": "Asthenes pudibunda",
+   "es": "Piscuiz Peruano"
+  }
+ ],
+ "Asthenes pyrrholeuca_Sharp-billed Canastero": [
+  {
+   "sci": "Asthenes pyrrholeuca",
+   "es": "Canastero Coludo"
+  }
+ ],
+ "Athene cunicularia_Burrowing Owl": [
+  {
+   "sci": "Athene cunicularia",
+   "es": "Mochuelo de Madriguera"
+  }
+ ],
+ "Attagis gayi_Rufous-bellied Seedsnipe": [
+  {
+   "sci": "Attagis gayi",
+   "es": "Agachona Grande"
+  }
+ ],
+ "Bubo virginianus_Great Horned Owl": [
+  {
+   "sci": "Bubo magellanicus",
+   "es": "Búho Magallánico"
+  }
+ ],
+ "Bubulcus ibis_Cattle Egret": [
+  {
+   "sci": "Bubulcus ibis",
+   "es": "Garcilla Bueyera Occidental"
+  }
+ ],
+ "Buteo albigula_White-throated Hawk": [
+  {
+   "sci": "Buteo albigula",
+   "es": "Busardo Gorjiblanco"
+  }
+ ],
+ "Calidris alba_Sanderling": [
+  {
+   "sci": "Calidris alba",
+   "es": "Correlimos Tridáctilo"
+  }
+ ],
+ "Calidris bairdii_Baird's Sandpiper": [
+  {
+   "sci": "Calidris bairdii",
+   "es": "Correlimos de Baird"
+  }
+ ],
+ "Calidris fuscicollis_White-rumped Sandpiper": [
+  {
+   "sci": "Calidris fuscicollis",
+   "es": "Correlimos Culiblanco"
+  }
+ ],
+ "Calidris pusilla_Semipalmated Sandpiper": [
+  {
+   "sci": "Calidris pusilla",
+   "es": "Correlimos Semipalmeado"
+  }
+ ],
+ "Callipepla californica_California Quail": [
+  {
+   "sci": "Callipepla californica",
+   "es": "Colín de California"
+  }
+ ],
+ "Campephilus magellanicus_Magellanic Woodpecker": [
+  {
+   "sci": "Campephilus magellanicus",
+   "es": "Picamaderos de Magallanes"
+  }
+ ],
+ "Caracara plancus_Crested Caracara": [
+  {
+   "sci": "Caracara plancus",
+   "es": "Caracara Carancho"
+  }
+ ],
+ "Catamenia analis_Band-tailed Seedeater": [
+  {
+   "sci": "Catamenia analis",
+   "es": "Semillero Colifajado"
+  }
+ ],
+ "Cathartes aura_Turkey Vulture": [
+  {
+   "sci": "Cathartes aura",
+   "es": "Aura Gallipavo"
+  }
+ ],
+ "Charadrius collaris_Collared Plover": [
+  {
+   "sci": "Charadrius collaris",
+   "es": "Chorlitejo de Azara"
+  }
+ ],
+ "Charadrius falklandicus_Two-banded Plover": [
+  {
+   "sci": "Charadrius falklandicus",
+   "es": "Chorlitejo Malvinero"
+  }
+ ],
+ "Charadrius modestus_Rufous-chested Dotterel": [
+  {
+   "sci": "Charadrius modestus",
+   "es": "Chorlito Chileno"
+  }
+ ],
+ "Charadrius vociferus_Killdeer": [
+  {
+   "sci": "Charadrius vociferus",
+   "es": "Chorlitejo Culirrojo"
+  }
+ ],
+ "Chloephaga picta_Upland Goose": [
+  {
+   "sci": "Chloephaga picta",
+   "es": "Cauquén Común"
+  }
+ ],
+ "Chroicocephalus maculipennis_Brown-hooded Gull": [
+  {
+   "sci": "Chroicocephalus maculipennis",
+   "es": "Gaviota Cahuil"
+  }
+ ],
+ "Chroicocephalus serranus_Andean Gull": [
+  {
+   "sci": "Chroicocephalus serranus",
+   "es": "Gaviota Andina"
+  }
+ ],
+ "Cinclodes albiventris_Cream-winged Cinclodes": [
+  {
+   "sci": "Cinclodes albiventris",
+   "es": "Remolinera Común Meridional"
+  }
+ ],
+ "Cinclodes fuscus_Buff-winged Cinclodes": [
+  {
+   "sci": "Cinclodes fuscus",
+   "es": "Remolinera Fusca"
+  }
+ ],
+ "Cinclodes nigrofumosus_Seaside Cinclodes": [
+  {
+   "sci": "Cinclodes nigrofumosus",
+   "es": "Remolinera Costera Chilena"
+  }
+ ],
+ "Cinclodes oustaleti_Gray-flanked Cinclodes": [
+  {
+   "sci": "Cinclodes oustaleti",
+   "es": "Remolinera Chica"
+  }
+ ],
+ "Cinclodes patagonicus_Dark-bellied Cinclodes": [
+  {
+   "sci": "Cinclodes patagonicus",
+   "es": "Remolinera Araucana"
+  }
+ ],
+ "Cistothorus platensis_Grass Wren": [
+  {
+   "sci": "Cistothorus platensis",
+   "es": "Cucarachero Sabanero"
+  }
+ ],
+ "Colaptes pitius_Chilean Flicker": [
+  {
+   "sci": "Colaptes pitius",
+   "es": "Carpintero Pitío"
+  }
+ ],
+ "Colaptes rupicola_Andean Flicker": [
+  {
+   "sci": "Colaptes rupicola",
+   "es": "Carpintero Andino"
+  }
+ ],
+ "Colibri coruscans_Sparkling Violetear": [
+  {
+   "sci": "Colibri coruscans",
+   "es": "Colibrí Rutilante"
+  }
+ ],
+ "Colorhamphus parvirostris_Patagonian Tyrant": [
+  {
+   "sci": "Colorhamphus parvirostris",
+   "es": "Peutrén"
+  }
+ ],
+ "Columba livia_Rock Pigeon": [
+  {
+   "sci": "Columba livia",
+   "es": "Paloma Bravía"
+  }
+ ],
+ "Columbina cruziana_Croaking Ground Dove": [
+  {
+   "sci": "Columbina cruziana",
+   "es": "Columbina Quiquagua"
+  }
+ ],
+ "Columbina picui_Picui Ground Dove": [
+  {
+   "sci": "Columbina picui",
+   "es": "Columbina Picuí"
+  }
+ ],
+ "Conirostrum binghami_Giant Conebill": [
+  {
+   "sci": "Conirostrum binghami",
+   "es": "Conirrostro Gigante"
+  }
+ ],
+ "Conirostrum cinereum_Cinereous Conebill": [
+  {
+   "sci": "Conirostrum cinereum",
+   "es": "Conirrostro Cinéreo"
+  }
+ ],
+ "Conirostrum tamarugense_Tamarugo Conebill": [
+  {
+   "sci": "Conirostrum tamarugense",
+   "es": "Conirrostro de Tamarugal"
+  }
+ ],
+ "Coragyps atratus_Black Vulture": [
+  {
+   "sci": "Coragyps atratus",
+   "es": "Zopilote Negro"
+  }
+ ],
+ "Coscoroba coscoroba_Coscoroba Swan": [
+  {
+   "sci": "Coscoroba coscoroba",
+   "es": "Cisne Coscoroba"
+  }
+ ],
+ "Curaeus curaeus_Austral Blackbird": [
+  {
+   "sci": "Curaeus curaeus",
+   "es": "Tordo Patagón"
+  }
+ ],
+ "Cyanoliseus patagonus_Burrowing Parakeet": [
+  {
+   "sci": "Cyanoliseus patagonus",
+   "es": "Loro Barranquero"
+  }
+ ],
+ "Cygnus melancoryphus_Black-necked Swan": [
+  {
+   "sci": "Cygnus melancoryphus",
+   "es": "Cisne Cuellinegro"
+  }
+ ],
+ "Diglossa brunneiventris_Black-throated Flowerpiercer": [
+  {
+   "sci": "Diglossa brunneiventris",
+   "es": "Pinchaflor Gorjinegro"
+  }
+ ],
+ "Diuca diuca_Diuca Finch": [
+  {
+   "sci": "Diuca diuca",
+   "es": "Diuca Común"
+  }
+ ],
+ "Dryobates lignarius_Striped Woodpecker": [
+  {
+   "sci": "Veniliornis lignarius",
+   "es": "Pico Bataraz Grande"
+  }
+ ],
+ "Elaenia albiceps_White-crested Elaenia": [
+  {
+   "sci": "Elaenia albiceps",
+   "es": "Fiofío Crestiblanco"
+  },
+  {
+   "sci": "Elaenia chilensis",
+   "es": "Fiofío Crestiblanco"
+  }
+ ],
+ "Elanus leucurus_White-tailed Kite": [
+  {
+   "sci": "Elanus leucurus",
+   "es": "Elanio Maromero"
+  }
+ ],
+ "Enicognathus ferrugineus_Austral Parakeet": [
+  {
+   "sci": "Enicognathus ferrugineus",
+   "es": "Cotorra Cachaña"
+  }
+ ],
+ "Enicognathus leptorhynchus_Slender-billed Parakeet": [
+  {
+   "sci": "Enicognathus leptorhynchus",
+   "es": "Cotorra Choroy"
+  }
+ ],
+ "Eugralla paradoxa_Ochre-flanked Tapaculo": [
+  {
+   "sci": "Eugralla paradoxa",
+   "es": "Churrín Grande"
+  }
+ ],
+ "Falco femoralis_Aplomado Falcon": [
+  {
+   "sci": "Falco femoralis",
+   "es": "Halcón Aleto"
+  }
+ ],
+ "Falco peregrinus_Peregrine Falcon": [
+  {
+   "sci": "Falco peregrinus",
+   "es": "Halcón Peregrino"
+  }
+ ],
+ "Falco sparverius_American Kestrel": [
+  {
+   "sci": "Falco sparverius",
+   "es": "Cernícalo Americano"
+  }
+ ],
+ "Fulica ardesiaca_Slate-colored Coot": [
+  {
+   "sci": "Fulica ardesiaca",
+   "es": "Focha Andina"
+  }
+ ],
+ "Fulica armillata_Red-gartered Coot": [
+  {
+   "sci": "Fulica armillata",
+   "es": "Focha de Ligas"
+  }
+ ],
+ "Fulica gigantea_Giant Coot": [
+  {
+   "sci": "Fulica gigantea",
+   "es": "Focha Gigante"
+  }
+ ],
+ "Fulica rufifrons_Red-fronted Coot": [
+  {
+   "sci": "Fulica rufifrons",
+   "es": "Focha Frentirroja"
+  }
+ ],
+ "Gallinago magellanica_Magellanic Snipe": [
+  {
+   "sci": "Gallinago magellanica",
+   "es": "Agachadiza Magallánica"
+  }
+ ],
+ "Gallinago paraguaiae_Paraguayan Snipe": [
+  {
+   "sci": "Gallinago paraguaiae",
+   "es": "Agachadiza Paraguaya"
+  }
+ ],
+ "Geositta antarctica_Short-billed Miner": [
+  {
+   "sci": "Geositta antarctica",
+   "es": "Minero Austral"
+  }
+ ],
+ "Geositta cunicularia_Common Miner": [
+  {
+   "sci": "Geositta cunicularia",
+   "es": "Minero Común"
+  }
+ ],
+ "Geositta punensis_Puna Miner": [
+  {
+   "sci": "Geositta punensis",
+   "es": "Minero Puneño"
+  }
+ ],
+ "Geositta rufipennis_Rufous-banded Miner": [
+  {
+   "sci": "Geositta rufipennis",
+   "es": "Minero Rojizo"
+  }
+ ],
+ "Geospizopsis plebejus_Ash-breasted Sierra Finch": [
+  {
+   "sci": "Geospizopsis plebejus",
+   "es": "Yal Plebeyo"
+  }
+ ],
+ "Geospizopsis unicolor_Plumbeous Sierra Finch": [
+  {
+   "sci": "Geospizopsis unicolor",
+   "es": "Yal Plomizo"
+  }
+ ],
+ "Geranoaetus melanoleucus_Black-chested Buzzard-Eagle": [
+  {
+   "sci": "Geranoaetus melanoleucus",
+   "es": "Águila Mora"
+  }
+ ],
+ "Geranoaetus polyosoma_Variable Hawk": [
+  {
+   "sci": "Geranoaetus polyosoma",
+   "es": "Busardo Dorsirrojo"
+  }
+ ],
+ "Glaucidium nana_Austral Pygmy-Owl": [
+  {
+   "sci": "Glaucidium nana",
+   "es": "Mochuelo Patagón"
+  }
+ ],
+ "Glaucidium peruanum_Peruvian Pygmy-Owl": [
+  {
+   "sci": "Glaucidium peruanum",
+   "es": "Mochuelo Peruano"
+  }
+ ],
+ "Haematopus ater_Blackish Oystercatcher": [
+  {
+   "sci": "Haematopus ater",
+   "es": "Ostrero Negro Americano"
+  }
+ ],
+ "Haematopus leucopodus_Magellanic Oystercatcher": [
+  {
+   "sci": "Haematopus leucopodus",
+   "es": "Ostrero Magallánico"
+  }
+ ],
+ "Haematopus palliatus_American Oystercatcher": [
+  {
+   "sci": "Haematopus palliatus",
+   "es": "Ostrero Pío Americano"
+  }
+ ],
+ "Himantopus mexicanus_Black-necked Stilt": [
+  {
+   "sci": "Himantopus melanurus",
+   "es": "Cigüeñuela Cuellinegra"
+  },
+  {
+   "sci": "Himantopus mexicanus",
+   "es": "Cigüeñuela Cuellinegra"
+  }
+ ],
+ "Hirundo rustica_Barn Swallow": [
+  {
+   "sci": "Hirundo rustica",
+   "es": "Golondrina Común"
+  }
+ ],
+ "Hymenops perspicillatus_Spectacled Tyrant": [
+  {
+   "sci": "Hymenops perspicillatus",
+   "es": "Viudita Picoplata"
+  }
+ ],
+ "Ixobrychus involucris_Stripe-backed Bittern": [
+  {
+   "sci": "Ixobrychus involucris",
+   "es": "Avetorillo Listado"
+  }
+ ],
+ "Larosterna inca_Inca Tern": [
+  {
+   "sci": "Larosterna inca",
+   "es": "Charrán Inca"
+  }
+ ],
+ "Larus belcheri_Belcher's Gull": [
+  {
+   "sci": "Larus belcheri",
+   "es": "Gaviota Simeón"
+  }
+ ],
+ "Larus dominicanus_Kelp Gull": [
+  {
+   "sci": "Larus dominicanus",
+   "es": "Gaviota Cocinera"
+  }
+ ],
+ "Laterallus jamaicensis_Black Rail": [
+  {
+   "sci": "Laterallus jamaicensis",
+   "es": "Polluela Negruzca"
+  }
+ ],
+ "Leistes bellicosus_Peruvian Meadowlark": [
+  {
+   "sci": "Leistes bellicosus",
+   "es": "Loica Peruana"
+  }
+ ],
+ "Leistes loyca_Long-tailed Meadowlark": [
+  {
+   "sci": "Leistes loyca",
+   "es": "Loica Común"
+  }
+ ],
+ "Leptasthenura aegithaloides_Plain-mantled Tit-Spinetail": [
+  {
+   "sci": "Leptasthenura aegithaloides",
+   "es": "Tijeral Colinegro"
+  }
+ ],
+ "Leptasthenura striata_Streaked Tit-Spinetail": [
+  {
+   "sci": "Leptasthenura striata",
+   "es": "Tijeral Listado"
+  }
+ ],
+ "Leucophaeus modestus_Gray Gull": [
+  {
+   "sci": "Leucophaeus modestus",
+   "es": "Gaviota Garuma"
+  }
+ ],
+ "Leucophaeus pipixcan_Franklin's Gull": [
+  {
+   "sci": "Leucophaeus pipixcan",
+   "es": "Gaviota Pipizcan"
+  }
+ ],
+ "Leucophaeus scoresbii_Dolphin Gull": [
+  {
+   "sci": "Leucophaeus scoresbii",
+   "es": "Gaviota Patagona"
+  }
+ ],
+ "Limosa haemastica_Hudsonian Godwit": [
+  {
+   "sci": "Limosa haemastica",
+   "es": "Aguja Café"
+  }
+ ],
+ "Lophonetta specularioides_Crested Duck": [
+  {
+   "sci": "Lophonetta specularioides",
+   "es": "Ánade Juarjal"
+  }
+ ],
+ "Mareca sibilatrix_Chiloe Wigeon": [
+  {
+   "sci": "Mareca sibilatrix",
+   "es": "Silbón Overo"
+  }
+ ],
+ "Megaceryle torquata_Ringed Kingfisher": [
+  {
+   "sci": "Megaceryle torquata",
+   "es": "Martín Gigante Neotropical"
+  }
+ ],
+ "Melanodera melanodera_White-bridled Finch": [
+  {
+   "sci": "Melanodera melanodera",
+   "es": "Yal Cejiblanco"
+  }
+ ],
+ "Melanodera xanthogramma_Yellow-bridled Finch": [
+  {
+   "sci": "Melanodera xanthogramma",
+   "es": "Yal Cejiamarillo"
+  }
+ ],
+ "Metriopelia melanoptera_Black-winged Ground Dove": [
+  {
+   "sci": "Metriopelia melanoptera",
+   "es": "Palomita Alinegra"
+  }
+ ],
+ "Milvago chimango_Chimango Caracara": [
+  {
+   "sci": "Milvago chimango",
+   "es": "Caracara Chimango"
+  }
+ ],
+ "Mimus patagonicus_Patagonian Mockingbird": [
+  {
+   "sci": "Mimus patagonicus",
+   "es": "Sinsonte Patagón"
+  }
+ ],
+ "Mimus thenca_Chilean Mockingbird": [
+  {
+   "sci": "Mimus thenca",
+   "es": "Sinsonte Tenca"
+  }
+ ],
+ "Mimus triurus_White-banded Mockingbird": [
+  {
+   "sci": "Mimus triurus",
+   "es": "Sinsonte Trescolas"
+  }
+ ],
+ "Molothrus bonariensis_Shiny Cowbird": [
+  {
+   "sci": "Molothrus bonariensis",
+   "es": "Tordo Renegrido"
+  }
+ ],
+ "Molothrus rufoaxillaris_Screaming Cowbird": [
+  {
+   "sci": "Molothrus rufoaxillaris",
+   "es": "Tordo Chillón"
+  }
+ ],
+ "Muscisaxicola albilora_White-browed Ground-Tyrant": [
+  {
+   "sci": "Muscisaxicola albilora",
+   "es": "Dormilona Cejiblanca"
+  }
+ ],
+ "Muscisaxicola maculirostris_Spot-billed Ground-Tyrant": [
+  {
+   "sci": "Muscisaxicola maculirostris",
+   "es": "Dormilona Chica"
+  }
+ ],
+ "Myiophobus fasciatus_Bran-colored Flycatcher": [
+  {
+   "sci": "Myiophobus fasciatus",
+   "es": "Mosquero Estriado"
+  }
+ ],
+ "Myiopsitta monachus_Monk Parakeet": [
+  {
+   "sci": "Myiopsitta monachus",
+   "es": "Perico Monje Argentino"
+  }
+ ],
+ "Nannopterum brasilianum_Neotropic Cormorant": [
+  {
+   "sci": "Nannopterum brasilianum",
+   "es": "Cormorán Biguá"
+  }
+ ],
+ "Nothoprocta perdicaria_Chilean Tinamou": [
+  {
+   "sci": "Nothoprocta perdicaria",
+   "es": "Tinamú Chileno"
+  }
+ ],
+ "Numenius phaeopus_Whimbrel": [
+  {
+   "sci": "Numenius hudsonicus",
+   "es": "Zarapito Trinador Americano"
+  },
+  {
+   "sci": "Numenius phaeopus",
+   "es": "Zarapito Trinador Euroasiático"
+  }
+ ],
+ "Nycticorax nycticorax_Black-crowned Night-Heron": [
+  {
+   "sci": "Nycticorax nycticorax",
+   "es": "Martinete Común"
+  }
+ ],
+ "Ochetorhynchus melanurus_Crag Chilia": [
+  {
+   "sci": "Ochetorhynchus melanurus",
+   "es": "Chiricoca"
+  }
+ ],
+ "Ochetorhynchus phoenicurus_Band-tailed Earthcreeper": [
+  {
+   "sci": "Ochetorhynchus phoenicurus",
+   "es": "Bandurrita Patagona"
+  }
+ ],
+ "Ochetorhynchus ruficaudus_Straight-billed Earthcreeper": [
+  {
+   "sci": "Ochetorhynchus ruficaudus",
+   "es": "Bandurrita Piquirrecta"
+  }
+ ],
+ "Ochthoeca leucophrys_White-browed Chat-Tyrant": [
+  {
+   "sci": "Ochthoeca leucophrys",
+   "es": "Pitajo Gris"
+  }
+ ],
+ "Ochthoeca oenanthoides_d'Orbigny's Chat-Tyrant": [
+  {
+   "sci": "Ochthoeca oenanthoides",
+   "es": "Pitajo Canela"
+  }
+ ],
+ "Oreopholus ruficollis_Tawny-throated Dotterel": [
+  {
+   "sci": "Oreopholus ruficollis",
+   "es": "Chorlito Cabezón"
+  }
+ ],
+ "Oreotrochilus estella_Andean Hillstar": [
+  {
+   "sci": "Oreotrochilus estella",
+   "es": "Colibrí Puneño"
+  }
+ ],
+ "Oressochen melanopterus_Andean Goose": [
+  {
+   "sci": "Chloephaga melanoptera",
+   "es": "Cauquén Guayata"
+  }
+ ],
+ "Oxyura ferruginea_Andean Duck": [
+  {
+   "sci": "Oxyura ferruginea",
+   "es": "Malvasía Andina"
+  }
+ ],
+ "Parabuteo unicinctus_Harris's Hawk": [
+  {
+   "sci": "Parabuteo unicinctus",
+   "es": "Busardo Mixto"
+  }
+ ],
+ "Pardirallus sanguinolentus_Plumbeous Rail": [
+  {
+   "sci": "Pardirallus sanguinolentus",
+   "es": "Rascón Gallineta"
+  }
+ ],
+ "Passer domesticus_House Sparrow": [
+  {
+   "sci": "Passer domesticus",
+   "es": "Gorrión Común"
+  }
+ ],
+ "Patagioenas araucana_Chilean Pigeon": [
+  {
+   "sci": "Patagioenas araucana",
+   "es": "Paloma Araucana"
+  }
+ ],
+ "Patagioenas maculosa_Spot-winged Pigeon": [
+  {
+   "sci": "Patagioenas maculosa",
+   "es": "Paloma Moteada Común"
+  }
+ ],
+ "Patagona gigas_Giant Hummingbird": [
+  {
+   "sci": "Patagona gigas",
+   "es": "Colibrí Gigante"
+  }
+ ],
+ "Petrochelidon pyrrhonota_Cliff Swallow": [
+  {
+   "sci": "Petrochelidon pyrrhonota",
+   "es": "Golondrina Risquera"
+  }
+ ],
+ "Phegornis mitchellii_Diademed Sandpiper-Plover": [
+  {
+   "sci": "Phegornis mitchellii",
+   "es": "Chorlitejo Cordillerano"
+  }
+ ],
+ "Phleocryptes melanops_Wren-like Rushbird": [
+  {
+   "sci": "Phleocryptes melanops",
+   "es": "Junquero"
+  }
+ ],
+ "Phoenicoparrus andinus_Andean Flamingo": [
+  {
+   "sci": "Phoenicoparrus andinus",
+   "es": "Parina Grande"
+  }
+ ],
+ "Phoenicopterus chilensis_Chilean Flamingo": [
+  {
+   "sci": "Phoenicopterus chilensis",
+   "es": "Flamenco Chileno"
+  }
+ ],
+ "Phrygilus atriceps_Black-hooded Sierra Finch": [
+  {
+   "sci": "Phrygilus atriceps",
+   "es": "Yal Cabecinegro"
+  }
+ ],
+ "Phrygilus gayi_Gray-hooded Sierra Finch": [
+  {
+   "sci": "Phrygilus gayi",
+   "es": "Yal Cabecigrís"
+  }
+ ],
+ "Phrygilus patagonicus_Patagonian Sierra Finch": [
+  {
+   "sci": "Phrygilus patagonicus",
+   "es": "Yal Patagón"
+  }
+ ],
+ "Phytotoma rara_Rufous-tailed Plantcutter": [
+  {
+   "sci": "Phytotoma rara",
+   "es": "Cortarramas Chileno"
+  }
+ ],
+ "Plegadis chihi_White-faced Ibis": [
+  {
+   "sci": "Plegadis chihi",
+   "es": "Morito Cariblanco"
+  }
+ ],
+ "Plegadis ridgwayi_Puna Ibis": [
+  {
+   "sci": "Plegadis ridgwayi",
+   "es": "Morito de la Puna"
+  }
+ ],
+ "Pluvialis dominica_American Golden-Plover": [
+  {
+   "sci": "Pluvialis dominica",
+   "es": "Chorlito Dorado Americano"
+  }
+ ],
+ "Pluvialis squatarola_Black-bellied Plover": [
+  {
+   "sci": "Pluvialis squatarola",
+   "es": "Chorlito Gris"
+  }
+ ],
+ "Podiceps major_Great Grebe": [
+  {
+   "sci": "Podiceps major",
+   "es": "Somormujo Macachón"
+  }
+ ],
+ "Podiceps occipitalis_Silvery Grebe": [
+  {
+   "sci": "Podiceps occipitalis",
+   "es": "Zampullín Plateado"
+  }
+ ],
+ "Podilymbus podiceps_Pied-billed Grebe": [
+  {
+   "sci": "Podilymbus podiceps",
+   "es": "Zampullín Picogrueso"
+  }
+ ],
+ "Porphyriops melanops_Spot-flanked Gallinule": [
+  {
+   "sci": "Porphyriops melanops",
+   "es": "Gallineta Pintada"
+  }
+ ],
+ "Pseudasthenes humicola_Dusky-tailed Canastero": [
+  {
+   "sci": "Pseudasthenes humicola",
+   "es": "Canastero Colinegro"
+  }
+ ],
+ "Pseudocolopteryx citreola_Ticking Doradito": [
+  {
+   "sci": "Pseudocolopteryx citreola",
+   "es": "Doradito Limón"
+  }
+ ],
+ "Psilopsiagon aurifrons_Mountain Parakeet": [
+  {
+   "sci": "Psilopsiagon aurifrons",
+   "es": "Catita Frentidorada"
+  }
+ ],
+ "Pterodroma neglecta_Kermadec Petrel": [
+  {
+   "sci": "Pterodroma neglecta",
+   "es": "Petrel de las Kermadec"
+  }
+ ],
+ "Pteroptochos castaneus_Chestnut-throated Huet-huet": [
+  {
+   "sci": "Pteroptochos castaneus",
+   "es": "Huet-Huet Gorjicastaño"
+  }
+ ],
+ "Pteroptochos megapodius_Moustached Turca": [
+  {
+   "sci": "Pteroptochos megapodius",
+   "es": "Huet-Huet Turca"
+  }
+ ],
+ "Pteroptochos tarnii_Black-throated Huet-huet": [
+  {
+   "sci": "Pteroptochos tarnii",
+   "es": "Huet-Huet Gorjinegro"
+  }
+ ],
+ "Puffinus nativitatis_Christmas Shearwater": [
+  {
+   "sci": "Puffinus nativitatis",
+   "es": "Pardela de Kiritimati"
+  }
+ ],
+ "Pygarrhichas albogularis_White-throated Treerunner": [
+  {
+   "sci": "Pygarrhichas albogularis",
+   "es": "Picolezna Comesebo"
+  }
+ ],
+ "Pygochelidon cyanoleuca_Blue-and-white Swallow": [
+  {
+   "sci": "Pygochelidon cyanoleuca",
+   "es": "Golondrina Barranquera"
+  }
+ ],
+ "Pyrocephalus rubinus_Vermilion Flycatcher": [
+  {
+   "sci": "Pyrocephalus obscurus",
+   "es": "Mosquero Cardenal"
+  },
+  {
+   "sci": "Pyrocephalus rubinus",
+   "es": "Mosquero Cardenal"
+  }
+ ],
+ "Pyrope pyrope_Fire-eyed Diucon": [
+  {
+   "sci": "Pyrope pyrope",
+   "es": "Diucón"
+  }
+ ],
+ "Rallus antarcticus_Austral Rail": [
+  {
+   "sci": "Rallus antarcticus",
+   "es": "Rascón Pidén"
+  }
+ ],
+ "Rauenia bonariensis_Blue-and-yellow Tanager": [
+  {
+   "sci": "Rauenia bonariensis",
+   "es": "Tangara Naranjera"
+  }
+ ],
+ "Recurvirostra andina_Andean Avocet": [
+  {
+   "sci": "Recurvirostra andina",
+   "es": "Avoceta Andina"
+  }
+ ],
+ "Rhopospina alaudina_Band-tailed Sierra Finch": [
+  {
+   "sci": "Porphyrospiza alaudina",
+   "es": "Yal Platero"
+  }
+ ],
+ "Rhopospina fruticeti_Mourning Sierra Finch": [
+  {
+   "sci": "Rhopospina fruticeti",
+   "es": "Yal Pechinegro"
+  }
+ ],
+ "Rynchops niger_Black Skimmer": [
+  {
+   "sci": "Rynchops niger",
+   "es": "Rayador Americano"
+  }
+ ],
+ "Saltator aurantiirostris_Golden-billed Saltator": [
+  {
+   "sci": "Saltator aurantiirostris",
+   "es": "Pepitero Piquigualdo"
+  }
+ ],
+ "Sappho sparganurus_Red-tailed Comet": [
+  {
+   "sci": "Sappho sparganurus",
+   "es": "Colibrí Cometa"
+  }
+ ],
+ "Scelorchilus albicollis_White-throated Tapaculo": [
+  {
+   "sci": "Scelorchilus albicollis",
+   "es": "Tapaculo Gorjiblanco"
+  }
+ ],
+ "Scelorchilus rubecula_Chucao Tapaculo": [
+  {
+   "sci": "Scelorchilus rubecula",
+   "es": "Tapaculo Chucao"
+  }
+ ],
+ "Scytalopus fuscus_Dusky Tapaculo": [
+  {
+   "sci": "Scytalopus fuscus",
+   "es": "Churrín Sombrío"
+  }
+ ],
+ "Scytalopus magellanicus_Magellanic Tapaculo": [
+  {
+   "sci": "Scytalopus magellanicus",
+   "es": "Churrín Magallánico"
+  }
+ ],
+ "Sephanoides sephaniodes_Green-backed Firecrown": [
+  {
+   "sci": "Sephanoides sephaniodes",
+   "es": "Colibrí Austral"
+  }
+ ],
+ "Sicalis auriventris_Greater Yellow-Finch": [
+  {
+   "sci": "Sicalis auriventris",
+   "es": "Chirigüe Grande"
+  }
+ ],
+ "Sicalis flaveola_Saffron Finch": [
+  {
+   "sci": "Sicalis flaveola",
+   "es": "Chirigüe Azafranado"
+  }
+ ],
+ "Sicalis lebruni_Patagonian Yellow-Finch": [
+  {
+   "sci": "Sicalis lebruni",
+   "es": "Chirigüe Austral"
+  }
+ ],
+ "Sicalis luteola_Grassland Yellow-Finch": [
+  {
+   "sci": "Sicalis luteola",
+   "es": "Chirigüe Sabanero"
+  }
+ ],
+ "Sicalis olivascens_Greenish Yellow-Finch": [
+  {
+   "sci": "Sicalis olivascens",
+   "es": "Chirigüe Oliváceo"
+  }
+ ],
+ "Sicalis uropygialis_Bright-rumped Yellow-Finch": [
+  {
+   "sci": "Sicalis uropigyalis",
+   "es": "Chirigüe Culigualdo"
+  }
+ ],
+ "Spatula cyanoptera_Cinnamon Teal": [
+  {
+   "sci": "Spatula cyanoptera",
+   "es": "Cerceta Colorada"
+  }
+ ],
+ "Spatula platalea_Red Shoveler": [
+  {
+   "sci": "Spatula platalea",
+   "es": "Cuchara Argentino"
+  }
+ ],
+ "Spatula puna_Puna Teal": [
+  {
+   "sci": "Spatula puna",
+   "es": "Cerceta de la Puna"
+  }
+ ],
+ "Spheniscus magellanicus_Magellanic Penguin": [
+  {
+   "sci": "Spheniscus magellanicus",
+   "es": "Pingüino Magallánico"
+  }
+ ],
+ "Spinus atratus_Black Siskin": [
+  {
+   "sci": "Spinus atratus",
+   "es": "Jilguero Negro"
+  }
+ ],
+ "Spinus barbatus_Black-chinned Siskin": [
+  {
+   "sci": "Spinus barbatus",
+   "es": "Jilguero Golinegro"
+  }
+ ],
+ "Spinus crassirostris_Thick-billed Siskin": [
+  {
+   "sci": "Spinus crassirostris",
+   "es": "Jilguero Piquigrueso"
+  }
+ ],
+ "Spinus magellanicus_Hooded Siskin": [
+  {
+   "sci": "Spinus magellanicus",
+   "es": "Jilguero Encapuchado"
+  }
+ ],
+ "Sporophila telasco_Chestnut-throated Seedeater": [
+  {
+   "sci": "Sporophila telasco",
+   "es": "Semillero Gorjicastaño"
+  }
+ ],
+ "Sterna hirundinacea_South American Tern": [
+  {
+   "sci": "Sterna hirundinacea",
+   "es": "Charrán Sudamericano"
+  }
+ ],
+ "Sterna trudeaui_Snowy-crowned Tern": [
+  {
+   "sci": "Sterna trudeaui",
+   "es": "Charrán Coroniblanco"
+  }
+ ],
+ "Strix rufipes_Rufous-legged Owl": [
+  {
+   "sci": "Strix rufipes",
+   "es": "Cárabo Bataraz"
+  }
+ ],
+ "Sylviorthorhynchus desmursii_Des Murs's Wiretail": [
+  {
+   "sci": "Sylviorthorhynchus desmurii",
+   "es": "Tijeral Colilargo"
+  }
+ ],
+ "Systellura decussata_Tschudi's Nightjar": [
+  {
+   "sci": "Systellura decussata",
+   "es": "Chotacabras Ñañarca Chico"
+  }
+ ],
+ "Systellura longirostris_Band-winged Nightjar": [
+  {
+   "sci": "Systellura longirostris",
+   "es": "Chotacabras Ñañarca Grande"
+  }
+ ],
+ "Tachuris rubrigastra_Many-colored Rush Tyrant": [
+  {
+   "sci": "Tachuris rubrigastra",
+   "es": "Sietecolores"
+  }
+ ],
+ "Tachycineta leucopyga_Chilean Swallow": [
+  {
+   "sci": "Tachycineta leucopyga",
+   "es": "Golondrina Chilena"
+  }
+ ],
+ "Tachyeres patachonicus_Flying Steamer-Duck": [
+  {
+   "sci": "Tachyeres patachonicus",
+   "es": "Quetro Volador"
+  }
+ ],
+ "Thalassarche melanophris_Black-browed Albatross": [
+  {
+   "sci": "Thalassarche melanophris",
+   "es": "Albatros Ojeroso"
+  }
+ ],
+ "Thalasseus elegans_Elegant Tern": [
+  {
+   "sci": "Thalasseus elegans",
+   "es": "Charrán Elegante"
+  }
+ ],
+ "Theristicus melanopis_Black-faced Ibis": [
+  {
+   "sci": "Theristicus melanopis",
+   "es": "Bandurria Austral"
+  }
+ ],
+ "Thinocorus orbignyianus_Gray-breasted Seedsnipe": [
+  {
+   "sci": "Thinocorus orbignyianus",
+   "es": "Agachona Mediana"
+  }
+ ],
+ "Thinocorus rumicivorus_Least Seedsnipe": [
+  {
+   "sci": "Thinocorus rumicivorus",
+   "es": "Agachona Chica"
+  }
+ ],
+ "Tinamotis pentlandii_Puna Tinamou": [
+  {
+   "sci": "Tinamotis pentlandii",
+   "es": "Kiula Andina"
+  }
+ ],
+ "Tringa flavipes_Lesser Yellowlegs": [
+  {
+   "sci": "Tringa flavipes",
+   "es": "Archibebe Patigualdo Chico"
+  }
+ ],
+ "Tringa melanoleuca_Greater Yellowlegs": [
+  {
+   "sci": "Tringa melanoleuca",
+   "es": "Archibebe Patigualdo Grande"
+  }
+ ],
+ "Troglodytes aedon_House Wren": [
+  {
+   "sci": "Troglodytes aedon",
+   "es": "Chochín Criollo Sureño"
+  }
+ ],
+ "Turdus chiguanco_Chiguanco Thrush": [
+  {
+   "sci": "Turdus chiguanco",
+   "es": "Mirlo Chiguanco"
+  }
+ ],
+ "Turdus falcklandii_Austral Thrush": [
+  {
+   "sci": "Turdus falcklandii",
+   "es": "Zorzal Patagón"
+  }
+ ],
+ "Tyto alba_Barn Owl": [
+  {
+   "sci": "Tyto alba",
+   "es": "Lechuza Común Americana"
+  },
+  {
+   "sci": "Tyto furcata",
+   "es": "Lechuza Común Americana"
+  }
+ ],
+ "Upucerthia dumetaria_Scale-throated Earthcreeper": [
+  {
+   "sci": "Upucerthia dumetaria",
+   "es": "Bandurrita Común"
+  }
+ ],
+ "Upucerthia saturatior_Patagonian Forest Earthcreeper": [
+  {
+   "sci": "Upucerthia saturatior",
+   "es": "Bandurrita Saturada"
+  }
+ ],
+ "Upucerthia validirostris_Buff-breasted Earthcreeper": [
+  {
+   "sci": "Upucerthia validirostris",
+   "es": "Bandurrita Ocrácea"
+  }
+ ],
+ "Vanellus chilensis_Southern Lapwing": [
+  {
+   "sci": "Vanellus chilensis",
+   "es": "Avefría Tero"
+  }
+ ],
+ "Vanellus resplendens_Andean Lapwing": [
+  {
+   "sci": "Vanellus resplendens",
+   "es": "Avefría Andina"
+  }
+ ],
+ "Volatinia jacarina_Blue-black Grassquit": [
+  {
+   "sci": "Volatinia jacarina",
+   "es": "Semillero Volatinero"
+  }
+ ],
+ "Zenaida auriculata_Eared Dove": [
+  {
+   "sci": "Zenaida auriculata",
+   "es": "Zenaida Torcaza"
+  }
+ ],
+ "Zenaida meloda_West Peruvian Dove": [
+  {
+   "sci": "Zenaida meloda",
+   "es": "Zenaida Peruana"
+  }
+ ],
+ "Zonotrichia capensis_Rufous-collared Sparrow": [
+  {
+   "sci": "Zonotrichia capensis",
+   "es": "Chingolo Común"
+  }
+ ]
+}

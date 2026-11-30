@@ -1,6 +1,6 @@
 import { decodeAudioFile } from "./audio.js";
 import { loadModel, predict, MODEL_INFO } from "./model.js";
-import { getTaxon, getRecentObservations } from "./inat.js";
+import { findTaxonByName, getTaxon, getRecentObservations } from "./inat.js";
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const SAMPLE_AUDIO = "assets/audio/chincol-ejemplo.mp3";
@@ -36,31 +36,30 @@ const els = {
 
 let currentFile = null;
 let currentUrl = null;
-let species = {};
+let gallery = {}; // fotos curadas de la galería, por nombre científico
+let appSpecies = {}; // etiqueta del modelo -> [{ sci, es }]
 let map = null;
 let markersLayer = null;
 let renderToken = 0;
+let modelReady = false;
 
 init();
 
 async function init() {
   els.demoBanner.hidden = !MODEL_INFO.isDemo;
 
-  try {
-    const res = await fetch("data/species.json");
-    if (!res.ok) throw new Error(res.statusText);
-    const list = await res.json();
-    species = Object.fromEntries(list.map((s) => [s.id, s]));
-    renderSpeciesGrid(list);
-  } catch (err) {
-    setStatus("No se pudo cargar el catálogo de especies.", "error");
-    console.error(err);
+  const [galleryRes, appRes] = await Promise.allSettled([
+    fetch("data/species.json").then(okJson),
+    fetch("data/especies_app.json").then(okJson),
+  ]);
+  if (galleryRes.status === "fulfilled") {
+    gallery = Object.fromEntries(galleryRes.value.map((s) => [s.scientificName, s]));
+    renderSpeciesGrid(galleryRes.value);
+  } else {
+    console.error(galleryRes.reason);
   }
-
-  loadModel().catch((err) => {
-    setStatus("No se pudo cargar el modelo.", "error");
-    console.error(err);
-  });
+  if (appRes.status === "fulfilled") appSpecies = appRes.value;
+  else console.error(appRes.reason);
 
   els.fileInput.addEventListener("change", () => {
     if (els.fileInput.files[0]) selectFile(els.fileInput.files[0]);
@@ -110,6 +109,24 @@ function renderSpeciesGrid(list) {
   );
 }
 
+/* ---------- Modelo ---------- */
+
+// Empieza a descargar el modelo apenas hay un audio, sin esperar a "Analizar".
+function ensureModel() {
+  return loadModel((loaded, total, fromCache) => {
+    if (modelReady) return;
+    if (fromCache) setStatus("Cargando el modelo guardado…", "loading");
+    else if (total) setStatus(`Descargando el modelo… ${Math.round((loaded / total) * 100)} %`, "loading");
+    else setStatus(`Descargando el modelo… ${(loaded / 1e6).toFixed(1)} MB`, "loading");
+  }).then((info) => {
+    if (!modelReady) {
+      modelReady = true;
+      if (els.status.classList.contains("loading")) setStatus("Modelo listo. Presiona «Analizar canto».");
+    }
+    return info;
+  });
+}
+
 /* ---------- Selección de audio ---------- */
 
 function isMp3(file) {
@@ -135,6 +152,10 @@ function selectFile(file) {
   els.fileName.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
   els.fileInfo.hidden = false;
   setStatus("");
+  ensureModel().catch((err) => {
+    console.error(err);
+    setStatus("No se pudo descargar el modelo. Revisa tu conexión e inténtalo de nuevo.", "error");
+  });
 }
 
 async function useSample() {
@@ -160,11 +181,17 @@ async function analyze() {
   els.result.hidden = true;
 
   try {
+    if (!modelReady) setStatus("Esperando el modelo…", "loading");
+    await ensureModel();
+
     setStatus("Procesando audio…", "loading");
     const { samples, sampleRate, duration } = await decodeAudioFile(currentFile, MODEL_INFO.sampleRate);
 
-    setStatus(`Analizando ${duration.toFixed(1)} s de audio…`, "loading");
-    const predictions = await predict(samples, sampleRate);
+    const t0 = performance.now();
+    const predictions = await predict(samples, sampleRate, (done, total) =>
+      setStatus(`Analizando ${duration.toFixed(1)} s de audio… tramo ${done} de ${total}`, "loading")
+    );
+    console.info(`Inferencia: ${predictions.windows} tramos en ${Math.round(performance.now() - t0)} ms`);
 
     showResult(predictions);
     setStatus("");
@@ -179,74 +206,88 @@ async function analyze() {
 function showResult(predictions) {
   const token = ++renderToken;
   const [top, ...rest] = predictions;
-  const info = speciesInfo(top.id);
+  const info = labelInfo(top.id);
   const pct = toPct(top.confidence);
+  const curated = gallery[info.sci];
 
-  // Datos locales (inmediatos)
-  els.resultImg.src = info.image;
-  els.resultImg.alt = info.commonName;
-  els.resultCommon.textContent = info.commonName;
-  els.resultScientific.textContent = info.scientificName;
-  els.resultNote.textContent = info.description || "";
-  els.resultConfidence.textContent = `${pct}% de confianza`;
-  els.resultCredit.replaceChildren(creditLine(info.imageCredit, info.imageSource));
+  // Lo inmediato: nombres y puntaje
+  els.resultCommon.textContent = info.es;
+  els.resultScientific.textContent = info.sciText;
+  els.resultConfidence.textContent = `${fmtPct(top.confidence)} de puntaje`;
+  els.resultNote.textContent = curated?.description || "";
   els.resultBar.style.width = "0";
-  els.resultInat.hidden = !info.inatTaxonId;
-  els.resultInat.href = info.inatTaxonId ? `https://www.inaturalist.org/taxa/${info.inatTaxonId}` : "#";
+  els.resultImg.removeAttribute("src");
+  els.resultImg.alt = info.es;
+  els.resultCredit.replaceChildren();
+  els.resultInat.hidden = true;
   els.resultWiki.hidden = true;
 
+  // 2.ª y 3.ª opción: solo el nombre
   els.alternatives.replaceChildren(
-    ...rest.slice(0, 3).map((p) => {
-      const s = speciesInfo(p.id);
+    ...rest.slice(0, 2).map((p) => {
+      const s = labelInfo(p.id);
       const li = el("li");
-      const img = el("img");
-      img.src = s.image;
-      img.alt = "";
-      const name = el("span", "alt-name", s.commonName + " ");
-      name.append(el("em", "", s.scientificName));
-      li.append(img, name, el("span", "alt-pct", `${toPct(p.confidence)}%`));
+      const name = el("span", "alt-name", s.es + " ");
+      name.append(el("em", "", s.sciText));
+      li.append(name, el("span", "alt-pct", fmtPct(p.confidence)));
       return li;
     })
   );
 
   els.result.hidden = false;
-  requestAnimationFrame(() => (els.resultBar.style.width = `${pct}%`));
+  requestAnimationFrame(() => (els.resultBar.style.width = `${Math.min(100, pct)}%`));
   els.result.scrollIntoView({ behavior: "smooth", block: "start" });
 
-  // Datos en vivo de iNaturalist
-  if (info.inatTaxonId) {
-    enrichWithInat(info, token);
-  } else {
-    els.sightingsTotal.textContent = "";
-    els.sightingsList.replaceChildren();
-  }
+  enrichWithInat(info, curated, token);
 }
 
-async function enrichWithInat(info, token) {
+async function enrichWithInat(info, curated, token) {
   const mapReady = ensureMap();
   els.sightingsTotal.textContent = "Cargando avistamientos…";
   els.sightingsList.replaceChildren();
   if (markersLayer) markersLayer.clearLayers();
 
-  const [taxonRes, obsRes] = await Promise.allSettled([
-    getTaxon(info.inatTaxonId),
-    getRecentObservations(info.inatTaxonId),
-  ]);
+  let taxon = null;
+  try {
+    taxon = curated?.inatTaxonId ? await getTaxon(curated.inatTaxonId) : await findTaxonByName(info.sci);
+  } catch (err) {
+    console.warn(err);
+  }
   if (token !== renderToken) return; // llegó un resultado más nuevo
 
-  if (taxonRes.status === "fulfilled") {
-    const t = taxonRes.value;
-    if (t.summary) els.resultNote.textContent = t.summary;
-    if (t.wikipediaUrl) {
-      els.resultWiki.href = t.wikipediaUrl.replace(/^http:/, "https:");
-      els.resultWiki.hidden = false;
-    }
-  } else {
-    console.warn(taxonRes.reason);
+  // Nombre común usado en Chile (p. ej. "Chincol") cuando iNaturalist lo tiene
+  if (taxon?.commonName) {
+    els.resultCommon.textContent = capitalize(taxon.commonName);
+    els.resultImg.alt = taxon.commonName;
   }
 
-  if (obsRes.status === "fulfilled") {
-    const { total, observations, url } = obsRes.value;
+  // Foto: pedida en línea a iNaturalist (decisión del equipo); respaldo, la foto curada
+  if (taxon?.photo) {
+    els.resultImg.src = taxon.photo.url;
+    els.resultCredit.replaceChildren(el("span", "credit", `Foto: ${taxon.photo.attribution} · vía iNaturalist`));
+  } else if (curated) {
+    els.resultImg.src = curated.image;
+    els.resultCredit.replaceChildren(creditLine(curated.imageCredit, curated.imageSource));
+  } else {
+    els.resultImg.src = "assets/img/logo-dark.png";
+  }
+
+  if (!taxon) {
+    els.sightingsTotal.textContent = "Sin datos de iNaturalist para esta especie.";
+    return;
+  }
+
+  if (taxon.summary) els.resultNote.textContent = taxon.summary;
+  els.resultInat.href = taxon.url;
+  els.resultInat.hidden = false;
+  if (taxon.wikipediaUrl) {
+    els.resultWiki.href = taxon.wikipediaUrl.replace(/^http:/, "https:");
+    els.resultWiki.hidden = false;
+  }
+
+  try {
+    const { total, observations, url } = await getRecentObservations(taxon.id);
+    if (token !== renderToken) return;
     els.sightingsTotal.textContent = `${total.toLocaleString("es-CL")} observaciones verificadas en Chile`;
     els.sightingsLink.href = url;
     if (mapReady) plotObservations(observations);
@@ -261,10 +302,26 @@ async function enrichWithInat(info, token) {
         return li;
       })
     );
-  } else {
-    console.warn(obsRes.reason);
+  } catch (err) {
+    console.warn(err);
     els.sightingsTotal.textContent = "No se pudieron cargar los avistamientos.";
   }
+}
+
+// Etiqueta de BirdNET -> especie(s) de la Lista Chile con su nombre en español.
+// Cuando BirdNET junta dos especies en una clase, se muestran ambas.
+function labelInfo(label) {
+  const list = appSpecies[label];
+  if (list?.length) {
+    const names = [...new Set(list.map((s) => s.es))];
+    return {
+      sci: list[0].sci,
+      es: names.join(" / "),
+      sciText: list.map((s) => s.sci).join(" / "),
+    };
+  }
+  const [sci, en] = label.split("_");
+  return { sci, es: en || sci, sciText: sci };
 }
 
 /* ---------- Mapa (Leaflet + OpenStreetMap) ---------- */
@@ -282,7 +339,6 @@ function ensureMap() {
     }).addTo(map);
     markersLayer = L.layerGroup().addTo(map);
   }
-  // El contenedor estaba oculto: recalcular tamaño
   setTimeout(() => map.invalidateSize(), 50);
   return true;
 }
@@ -299,8 +355,7 @@ function plotObservations(observations) {
       fillOpacity: 0.85,
     });
     const popup = el("div");
-    popup.append(el("strong", "", formatDate(o.date)), el("br"), document.createTextNode(o.place));
-    popup.append(el("br"));
+    popup.append(el("strong", "", formatDate(o.date)), el("br"), document.createTextNode(o.place), el("br"));
     const a = el("a", "", "Ver observación");
     a.href = o.url;
     a.target = "_blank";
@@ -320,18 +375,6 @@ function plotObservations(observations) {
 }
 
 /* ---------- Utilidades ---------- */
-
-function speciesInfo(id) {
-  return (
-    species[id] || {
-      id,
-      commonName: id,
-      scientificName: "",
-      image: "assets/img/logo-dark.png",
-      imageCredit: "",
-    }
-  );
-}
 
 function creditLine(text, href) {
   const p = el("span", "credit");
@@ -356,6 +399,15 @@ function el(tag, className = "", text) {
   return node;
 }
 
+async function okJson(res) {
+  if (!res.ok) throw new Error(`${res.url}: ${res.status}`);
+  return res.json();
+}
+
+function capitalize(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 function formatDate(iso) {
   if (!iso) return "";
   const [y, m, d] = iso.split("-").map(Number);
@@ -364,6 +416,10 @@ function formatDate(iso) {
 
 function toPct(x) {
   return Math.round(x * 1000) / 10;
+}
+
+function fmtPct(x) {
+  return `${toPct(x).toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
 }
 
 function setStatus(text, kind = "") {

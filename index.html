@@ -35,8 +35,8 @@
       <p class="eyebrow">Bioacústica + inteligencia artificial</p>
       <h1>Escucha la naturaleza de Chile.<br>Descubre quién canta.</h1>
       <p class="hero-lead">
-        BirdSonar es un modelo de aprendizaje profundo entrenado para reconocer aves de Chile
-        a partir de su canto. Sube una grabación y el modelo te dirá qué especie está cantando.
+        BirdSonar usa inteligencia artificial para reconocer las aves de Chile a partir de su
+        canto. Sube una grabación y el modelo te dirá qué especie está cantando.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#probar">Probar con un audio</a>
@@ -44,8 +44,8 @@
       </div>
       <ul class="hero-stats">
         <li><strong>100%</strong><span>en tu navegador</span></li>
-        <li><strong>MP3</strong><span>basta una grabación</span></li>
-        <li><strong>Chile</strong><span>modelo dedicado a nuestras aves</span></li>
+        <li><strong>233</strong><span>especies de la Lista Chile</span></li>
+        <li><strong>83 %</strong><span>de acierto en grabaciones nuevas</span></li>
       </ul>
     </div>
   </header>
@@ -108,9 +108,10 @@
               <span class="step-num">03</span>
               <h3>Una red neuronal analiza los patrones</h3>
               <p>
-                Una red neuronal convolucional recorre el espectrograma buscando formas
-                características: notas, trinos, silbidos y su ritmo. Fue entrenada con
-                grabaciones de aves de Chile para distinguir especies que suenan parecido.
+                Una red neuronal convolucional (BirdNET 2.4, del Cornell Lab y la TU Chemnitz)
+                recorre el espectrograma de cada tramo de 3 segundos y lo resume en 1.024
+                números. Sobre ese resumen, nuestra cabeza de clasificación decide entre las
+                233 especies de la Lista Chile.
               </p>
             </div>
           </article>
@@ -127,8 +128,9 @@
               <span class="step-num">04</span>
               <h3>Identificación de la especie</h3>
               <p>
-                El modelo entrega una lista de especies posibles con su nivel de confianza.
-                BirdSonar te muestra la más probable junto a su fotografía y otras alternativas.
+                Se promedia el puntaje de cada especie entre todos los tramos del audio.
+                BirdSonar te muestra la más probable con su fotografía y, por si la IA se
+                equivoca, las dos siguientes.
               </p>
             </div>
           </article>
@@ -140,10 +142,10 @@
     <section class="section section-alt" id="aves">
       <div class="container">
         <p class="eyebrow eyebrow-dark">Especies</p>
-        <h2 class="section-title">Aves que estamos enseñando al modelo</h2>
+        <h2 class="section-title">Algunas de las aves que reconoce</h2>
         <p class="section-lead">
-          Comenzamos con especies comunes de Chile. La lista irá creciendo a medida que el modelo
-          aprenda nuevos cantos.
+          El modelo distingue 233 especies de la Lista Chile, desde las más comunes de la ciudad
+          hasta aves del altiplano y la Patagonia. Estas son algunas de ellas.
         </p>
         <div id="species-grid" class="species-grid"></div>
       </div>
@@ -156,7 +158,8 @@
         <h2 class="section-title">¿Quién está cantando?</h2>
         <p class="section-lead">
           Sube una grabación en MP3. El audio se procesa en tu propio navegador: no se envía a
-          ningún servidor.
+          ningún servidor. La primera vez se descarga el modelo (unos 36 MB); después queda
+          guardado.
         </p>
 
         <div id="demo-banner" class="banner" hidden>
@@ -221,8 +224,10 @@
             </p>
           </div>
 
-          <h4>Otras posibilidades</h4>
-          <ul id="alternatives" class="alternatives"></ul>
+          <div id="alternatives-box" class="alternatives-box">
+            <p class="alternatives-intro">La IA podría cometer errores, tal vez es una de las siguientes:</p>
+            <ul id="alternatives" class="alternatives"></ul>
+          </div>
         </div>
       </div>
     </section>
@@ -245,6 +250,23 @@
             <h3>Hecho para Chile</h3>
             <p>Un modelo especializado en la avifauna local, desde el matorral central hasta la Patagonia.</p>
           </article>
+        </div>
+
+        <div class="model-card">
+          <div class="model-card-text">
+            <p class="eyebrow">Modelo actual · versión provisoria</p>
+            <h3>M1-app: BirdNET 2.4 + Lista Chile</h3>
+            <p>
+              Usamos la red BirdNET 2.4 para extraer las características del canto y la acotamos a
+              las 233 especies de la Lista Chile. Es nuestra línea base: estamos entrenando una
+              cabeza de clasificación propia que la reemplazará.
+            </p>
+          </div>
+          <dl class="model-metrics">
+            <div><dt>83,4 %</dt><dd>acierto top‑1 en 145 grabaciones de prueba no vistas (27 especies)</dd></div>
+            <div><dt>93,1 %</dt><dd>la especie correcta está entre las 3 primeras</dd></div>
+            <div><dt>80,5 %</dt><dd>acierto top‑1 en la prueba completa (555 grabaciones, 70 especies)</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -269,6 +291,12 @@
           <li>En los resultados, la foto, el resumen y los avistamientos vienen de <a href="https://www.inaturalist.org">iNaturalist</a> (cada foto indica a su autor) y de Wikipedia. Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</li>
           <li>Canto de ejemplo y espectrograma: Chincol, grabado en Ecuador — Niels Krabbe, <a href="https://commons.wikimedia.org/wiki/File:Zonotrichia_capensis_-_Rufous-collared_Sparrow_XC243294.mp3">xeno-canto XC243294</a>, CC BY-SA 4.0</li>
         </ul>
+        <p>
+          Modelo base: BirdNET 2.4 — Kahl, S., Wood, C. M., Eibl, M. y Klinck, H. (2021), Cornell Lab of
+          Ornithology y TU Chemnitz, <a href="https://zenodo.org/records/15050749">Zenodo</a>,
+          licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>
+          (uso no comercial). Lo convertimos a ONNX para usarlo en el navegador.
+        </p>
         <p>Licencia CC BY-SA 4.0: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">creativecommons.org/licenses/by-sa/4.0</a></p>
       </details>
     </div>

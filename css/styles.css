@@ -335,6 +335,9 @@ a { color: inherit; }
 .sightings-list a { color: var(--forest-600); text-decoration: none; }
 .sightings-list a:hover { text-decoration: underline; }
 
+.alternatives-box { margin-top: 1.6rem; padding: 1rem 1.2rem; background: var(--sand); border-radius: 12px; }
+.alternatives-intro { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.95rem; }
+.alternatives-box .alternatives li:first-child { border-top: none; }
 .alternatives { list-style: none; padding: 0; margin: 0; }
 .alternatives li { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0; border-top: 1px solid var(--sand-200); }
 .alternatives img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
@@ -353,6 +356,24 @@ a { color: inherit; }
 .info-card h3 { font-family: var(--font-head); margin: 0 0 0.5rem; color: var(--leaf); font-size: 1.3rem; }
 .info-card p { margin: 0; color: rgba(255, 255, 255, 0.8); }
 
+.model-card {
+  margin-top: 2.4rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(140, 192, 132, 0.14), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(140, 192, 132, 0.3);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+.model-card h3 { font-family: var(--font-head); font-size: 1.6rem; margin: 0 0 0.6rem; }
+.model-card-text p:not(.eyebrow) { margin: 0; color: rgba(255, 255, 255, 0.82); }
+.model-metrics { margin: 0; display: grid; gap: 1rem; }
+.model-metrics div { display: flex; align-items: baseline; gap: 1rem; }
+.model-metrics dt { font-family: var(--font-head); font-size: 2rem; color: var(--leaf); min-width: 5.2ch; }
+.model-metrics dd { margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; }
+
 /* ---------- Footer ---------- */
 .footer { background: var(--forest-950); color: rgba(255, 255, 255, 0.75); padding: 48px 0; font-size: 0.9rem; }
 .footer-inner { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -368,6 +389,7 @@ a { color: inherit; }
 @media (max-width: 860px) {
   .step { grid-template-columns: 1fr; gap: 1.4rem; }
   .step-reverse .step-media { order: 0; }
+  .model-card { grid-template-columns: 1fr; }
   .pipeline { gap: 3.5rem; }
   .section { padding: 72px 0; }
 }
