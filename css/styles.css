@@ -281,6 +281,35 @@ a { color: inherit; }
 .file-info audio { width: 100%; }
 .file-info .btn { align-self: flex-start; }
 
+/* Espectrograma del audio subido */
+.spectro { --spectro-h: 200px; margin: 0.2rem 0 0; }
+.spectro-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 0.2rem 1rem; margin-bottom: 0.5rem; font-size: 0.82rem; color: var(--muted);
+}
+.spectro-head strong { color: var(--text); font-size: 0.92rem; }
+.spectro-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.45rem; }
+.spectro-freq {
+  display: flex; flex-direction: column; justify-content: space-between; height: var(--spectro-h);
+  font-size: 0.7rem; line-height: 1; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums;
+}
+.spectro-scroll { overflow-x: auto; overflow-y: hidden; border-radius: 10px; }
+.spectro-inner { min-width: 100%; }
+.spectro-track {
+  position: relative; height: var(--spectro-h); background: #000004;
+  border-radius: 10px; overflow: hidden; cursor: pointer;
+}
+.spectro-track canvas { display: block; width: 100%; height: 100%; }
+.spectro-marks { position: absolute; inset: 0; pointer-events: none; }
+.spectro-window { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(255, 255, 255, 0.35); }
+.spectro-playhead {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px;
+  background: var(--leaf); box-shadow: 0 0 8px rgba(140, 192, 132, 0.9); pointer-events: none;
+}
+.spectro-time { position: relative; height: 1.3rem; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.spectro-time span { position: absolute; top: 0.3rem; transform: translateX(-50%); white-space: nowrap; }
+@media (max-width: 600px) { .spectro { --spectro-h: 150px; } }
+
 .status { min-height: 1.4em; margin: 1rem 0 0; color: var(--muted); }
 .status:empty { display: none; }
 .status.error { color: var(--error); font-weight: 600; }

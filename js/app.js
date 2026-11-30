@@ -1,6 +1,7 @@
 import { decodeAudioFile } from "./audio.js";
 import { loadModel, predict, MODEL_INFO } from "./model.js";
 import { findTaxonByName, getTaxon, getRecentObservations } from "./inat.js";
+import { createSpectrogramView } from "./spectrogram.js";
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const SAMPLE_AUDIO = "assets/audio/chincol-ejemplo.mp3";
@@ -36,6 +37,8 @@ const els = {
 
 let currentFile = null;
 let currentUrl = null;
+let currentAudio = null; // promesa del audio decodificado a 48 kHz (se reutiliza al analizar)
+const spectro = createSpectrogramView($("spectro"), els.player);
 let gallery = {}; // fotos curadas de la galería, por nombre científico
 let appSpecies = {}; // etiqueta del modelo -> [{ sci, es }]
 let map = null;
@@ -152,6 +155,19 @@ function selectFile(file) {
   els.fileName.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
   els.fileInfo.hidden = false;
   setStatus("");
+
+  spectro.clear();
+  const audio = decodeAudioFile(file, MODEL_INFO.sampleRate);
+  currentAudio = audio;
+  audio
+    .then((decoded) => {
+      if (currentAudio === audio) spectro.show(decoded);
+    })
+    .catch((err) => {
+      console.error(err);
+      if (currentAudio === audio) setStatus("No se pudo leer el audio. ¿Es un MP3 válido?", "error");
+    });
+
   ensureModel().catch((err) => {
     console.error(err);
     setStatus("No se pudo descargar el modelo. Revisa tu conexión e inténtalo de nuevo.", "error");
@@ -185,7 +201,7 @@ async function analyze() {
     await ensureModel();
 
     setStatus("Procesando audio…", "loading");
-    const { samples, sampleRate, duration } = await decodeAudioFile(currentFile, MODEL_INFO.sampleRate);
+    const { samples, sampleRate, duration } = await currentAudio;
 
     const t0 = performance.now();
     const predictions = await predict(samples, sampleRate, (done, total) =>

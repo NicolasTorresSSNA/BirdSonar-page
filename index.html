@@ -183,6 +183,27 @@
           <div id="file-info" class="file-info" hidden>
             <p id="file-name" class="file-name"></p>
             <audio id="audio-player" controls></audio>
+            <figure id="spectro" class="spectro" hidden>
+              <figcaption class="spectro-head">
+                <strong>Espectrograma de tu grabación</strong>
+                <span>Las líneas marcan los tramos de 3 s que analiza el modelo · haz clic para escuchar desde ahí</span>
+              </figcaption>
+              <div class="spectro-body">
+                <div class="spectro-freq" aria-hidden="true">
+                  <span>15 kHz</span><span>10</span><span>5</span><span>0</span>
+                </div>
+                <div class="spectro-scroll">
+                  <div class="spectro-inner">
+                    <div class="spectro-track" title="Haz clic para escuchar desde aquí">
+                      <canvas role="img" aria-label="Espectrograma del audio: tiempo en horizontal, frecuencia en vertical"></canvas>
+                      <div class="spectro-marks"></div>
+                      <div class="spectro-playhead"></div>
+                    </div>
+                    <div class="spectro-time" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </figure>
             <button id="analyze-btn" class="btn btn-primary" type="button">Analizar canto</button>
           </div>
 
