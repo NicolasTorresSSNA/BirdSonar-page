@@ -388,6 +388,29 @@ a { color: inherit; }
 .sightings-list a { color: var(--forest-600); text-decoration: none; }
 .sightings-list a:hover { text-decoration: underline; }
 
+/* Resultado sin respuesta segura (margen bajo el umbral) */
+.unsure-badge {
+  display: inline-block; margin: 0 0 0.6rem; padding: 0.25rem 0.75rem; border-radius: 999px;
+  background: #fbefec; color: var(--loica); font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.result-unsure h3 { font-family: var(--font-head); margin: 0 0 0.6rem; font-size: 1.8rem; color: var(--forest-900); }
+.unsure-why { margin: 0 0 0.8rem; color: var(--muted); }
+.unsure-list { margin: 0; padding: 0; list-style: none; counter-reset: op; }
+.unsure-list li {
+  counter-increment: op; display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline;
+  gap: 0.2rem 0.8rem; padding: 0.8rem 0; border-top: 1px solid var(--sand-200);
+}
+.unsure-list li::before {
+  content: counter(op); grid-row: span 2; align-self: center; display: grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%; background: var(--sand); color: var(--forest-600); font-weight: 700;
+}
+.unsure-name strong { font-size: 1.05rem; }
+.unsure-name em { color: var(--muted); font-size: 0.88rem; }
+.unsure-pct { font-weight: 600; color: var(--forest-600); font-variant-numeric: tabular-nums; }
+.unsure-link { grid-column: 2 / -1; font-size: 0.88rem; font-weight: 600; color: var(--forest-600); }
+.unsure-tip { margin: 1rem 0 0; padding: 0.9rem 1.1rem; background: var(--sand); border-radius: 12px; font-size: 0.92rem; color: var(--muted); }
+
 .alternatives-box { margin-top: 1.6rem; padding: 1rem 1.2rem; background: var(--sand); border-radius: 12px; }
 .alternatives-intro { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.95rem; }
 .alternatives-box .alternatives li:first-child { border-top: none; }

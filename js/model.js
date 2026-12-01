@@ -66,6 +66,7 @@ async function doLoad(onProgress) {
   MODEL_INFO.name = `${headMeta.name} · BirdNET 2.4`;
   MODEL_INFO.metrics = headMeta.metrics;
   MODEL_INFO.classes = classes;
+  MODEL_INFO.threshold = headMeta.threshold || null; // regla de "no estoy seguro" (margen 1.ª − 2.ª)
 
   session = await ort.InferenceSession.create(new Uint8Array(backbone), {
     executionProviders: ["wasm"],

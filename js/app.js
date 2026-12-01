@@ -40,6 +40,12 @@ const els = {
   recordTime: $("record-time"),
   recordLevel: $("record-level"),
   downloadLink: $("download-link"),
+  resultConfident: $("result-confident"),
+  resultUnsure: $("result-unsure"),
+  unsureWhy: $("unsure-why"),
+  unsureList: $("unsure-list"),
+  sightings: $("sightings"),
+  alternativesBox: $("alternatives-box"),
 };
 
 let currentFile = null;
@@ -327,7 +333,70 @@ async function analyze() {
   }
 }
 
+// Regla del equipo (M3_mundo/umbral.json): respuesta segura si la probabilidad de la 1.ª
+// supera a la de la 2.ª por al menos el umbral; si no, "no estoy seguro" con las 3 más probables.
+function isConfident(predictions) {
+  const t = MODEL_INFO.threshold;
+  if (!t || predictions.length < 2) return true;
+  return predictions[0].confidence - predictions[1].confidence >= t.value;
+}
+
 function showResult(predictions) {
+  const confident = isConfident(predictions);
+  els.resultConfident.hidden = !confident;
+  els.sightings.hidden = !confident;
+  els.alternativesBox.hidden = !confident;
+  els.resultUnsure.hidden = confident;
+  if (confident) showConfident(predictions);
+  else showUnsure(predictions);
+  console.info(
+    `Margen 1.ª − 2.ª: ${(predictions[0].confidence - (predictions[1]?.confidence ?? 0)).toFixed(3)}` +
+      (MODEL_INFO.threshold ? ` (umbral ${MODEL_INFO.threshold.value}) → ${confident ? "segura" : "no estoy seguro"}` : "")
+  );
+}
+
+function showUnsure(predictions) {
+  const token = ++renderToken;
+  const [p1, p2] = predictions;
+  const pts = (x) => (Math.round(x * 1000) / 10).toLocaleString("es-CL", { maximumFractionDigits: 1 });
+  els.unsureWhy.textContent =
+    `El canto se parece a varias especies: entre la primera y la segunda opción hay solo ` +
+    `${pts(p1.confidence - p2.confidence)} puntos de diferencia, y BirdSonar da una respuesta solo ` +
+    `cuando la diferencia es de al menos ${pts(MODEL_INFO.threshold.value)}. Las tres más probables son:`;
+
+  const top3 = predictions.slice(0, 3);
+  const items = top3.map((p) => {
+    const s = labelInfo(p.id);
+    const li = el("li");
+    const name = el("span", "unsure-name");
+    const common = el("strong", "", s.es);
+    name.append(common, " ", el("em", "", s.sciText));
+    const link = el("a", "unsure-link", "Ver en iNaturalist");
+    link.href = `https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(s.sci)}`;
+    link.target = "_blank";
+    link.rel = "noopener";
+    li.append(name, el("span", "unsure-pct", fmtPct(p.confidence)), link);
+    return { li, common, link, sci: s.sci };
+  });
+  els.unsureList.replaceChildren(...items.map((i) => i.li));
+
+  els.result.hidden = false;
+  els.result.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // Nombre usado en Chile y ficha exacta desde iNaturalist (sin fotos: no hay una respuesta)
+  items.forEach(async (it) => {
+    try {
+      const taxon = await findTaxonByName(it.sci);
+      if (token !== renderToken || !taxon) return;
+      if (taxon.commonName) it.common.textContent = capitalize(taxon.commonName);
+      it.link.href = taxon.url;
+    } catch (err) {
+      console.warn(err);
+    }
+  });
+}
+
+function showConfident(predictions) {
   const token = ++renderToken;
   const [top, ...rest] = predictions;
   const info = labelInfo(top.id);

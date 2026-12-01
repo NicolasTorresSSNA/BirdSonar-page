@@ -3,8 +3,11 @@
 Uso (desde la raíz del repo), modelo actual M3-Mundo+ (cabeza softmax):
     python tools/export_head.py M3_mundo/cabeza.npz \
         --nombre "M3-Mundo+" --activacion softmax \
-        --metricas M3_mundo/metricas.json \
+        --metricas M3_mundo/metricas.json --umbral M3_mundo/umbral.json \
         --lista-chile D:/Proyectos/BirdSonar/metadata/lista_chile.csv
+
+--umbral (opcional) agrega la regla de "no estoy seguro": si el margen entre la 1.ª y la
+2.ª probabilidad es menor que el umbral, la web muestra las 3 más probables sin elegir una.
 
 Antes (M1-app, sigmoide):
     python tools/export_head.py M1_birdnet24_chile/cabeza_lista_app.npz \
@@ -46,6 +49,7 @@ def main() -> None:
     ap.add_argument("--metricas", type=Path, help="metricas.json del experimento (opcional)")
     ap.add_argument("--lista-chile", type=Path, help="lista_chile.csv con xc_sci, nombre_es y v24_label")
     ap.add_argument("--activacion", choices=["sigmoid", "softmax"], default="sigmoid")
+    ap.add_argument("--umbral", type=Path, help="umbral.json con la regla de 'no estoy seguro' (opcional)")
     ap.add_argument("--salida", type=Path, default=RAIZ / "model" / "head")
     args = ap.parse_args()
 
@@ -84,14 +88,26 @@ def main() -> None:
         "dtype": "float32",
         "layout": "W[classes][dim] luego b[classes]",
         "metrics": metricas,
-        "labels": etiquetas,
     }
+    if args.umbral:
+        u = json.loads(args.umbral.read_text(encoding="utf-8"))
+        assert "margen" in u["puntaje"], f"puntaje no soportado por la web: {u['puntaje']}"
+        meta["threshold"] = {
+            "score": "margin",  # probabilidad de la 1.ª menos la de la 2.ª
+            "value": u["umbral"],
+            "rule": u.get("regla", ""),
+            "choice": u.get("eleccion", ""),
+            "by_set": u.get("por_conjunto", {}),
+        }
+    meta["labels"] = etiquetas
     (args.salida / "head.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # Comprobación: releer el binario y comparar
     raw = np.fromfile(args.salida / "head.bin", dtype="<f4")
     assert np.array_equal(raw[: n * dim].reshape(n, dim), W) and np.array_equal(raw[n * dim :], b)
     print(f"Cabeza {args.nombre}: {n} clases x {dim} -> {args.salida} (verificada)")
+    if "threshold" in meta:
+        print(f"Umbral de 'no estoy seguro': margen < {meta['threshold']['value']}")
 
     if args.lista_chile:
         especies: dict[str, list[dict[str, str]]] = {e: [] for e in etiquetas}

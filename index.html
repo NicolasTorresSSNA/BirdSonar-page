@@ -129,8 +129,9 @@
               <h3>Identificación de la especie</h3>
               <p>
                 Se promedia el puntaje de cada especie entre todos los tramos del audio.
-                BirdSonar te muestra la más probable con su fotografía y, por si la IA se
-                equivoca, las dos siguientes.
+                Si una especie se distingue claramente de la segunda, BirdSonar te la muestra con
+                su fotografía y, por si la IA se equivoca, las dos siguientes. Si están muy
+                parejas, te dice que no está seguro y te muestra las tres más probables.
               </p>
             </div>
           </article>
@@ -231,7 +232,18 @@
         </div>
 
         <div class="result-card" id="result" hidden>
-          <div class="result-main">
+          <div id="result-unsure" class="result-unsure" hidden>
+            <p class="unsure-badge">No estoy seguro</p>
+            <h3>No puedo decir con seguridad qué ave es</h3>
+            <p id="unsure-why" class="unsure-why"></p>
+            <ol id="unsure-list" class="unsure-list"></ol>
+            <p class="unsure-tip">
+              Para una respuesta más segura, prueba con una grabación más larga, más cerca del ave
+              o con menos ruido de fondo (viento, voces, tráfico).
+            </p>
+          </div>
+
+          <div id="result-confident" class="result-main">
             <figure class="result-figure">
               <img id="result-img" class="result-img" alt="">
               <figcaption id="result-credit" class="credit"></figcaption>
@@ -252,7 +264,7 @@
             </div>
           </div>
 
-          <div class="sightings">
+          <div id="sightings" class="sightings">
             <div class="sightings-head">
               <h4>Avistamientos recientes en Chile</h4>
               <span id="sightings-total" class="sightings-total"></span>
@@ -308,6 +320,7 @@
             <div><dt>81,1 %</dt><dd>acierto top‑1 en la prueba completa (555 grabaciones, 70 especies)</dd></div>
             <div><dt>91,7 %</dt><dd>la especie correcta está entre las 3 primeras</dd></div>
             <div><dt>79,3 %</dt><dd>acierto top‑1 en 145 grabaciones de prueba no vistas (27 especies)</dd></div>
+            <div><dt>90,3 %</dt><dd>acierto cuando el modelo está seguro, en el 82 % de la prueba completa; en el resto responde «no estoy seguro»</dd></div>
           </dl>
         </div>
       </div>

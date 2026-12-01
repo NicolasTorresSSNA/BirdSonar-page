@@ -1,0 +1,95 @@
+{
+ "modelo": "M3-Mundo+",
+ "fecha": "2026-11-30 19:40",
+ "puntaje": "margen entre la 1.ª y la 2.ª probabilidad",
+ "umbral": 0.11,
+ "regla": "respuesta segura si el puntaje es >= 0.11; si no, 'no estoy seguro' con las 3 más probables",
+ "eleccion": "validación chilena con todas las especies: umbral más bajo con precisión >= 0.9 en las respuestas seguras",
+ "validacion": {
+  "cobertura": 0.859,
+  "precision_seguras": 0.906,
+  "top3_no_seguras": 0.714
+ },
+ "alternativas": [
+  {
+   "objetivo_precision": 0.85,
+   "umbral": 0.02,
+   "cobertura": 0.964,
+   "precision_seguras": 0.861
+  },
+  {
+   "objetivo_precision": 0.9,
+   "umbral": 0.11,
+   "cobertura": 0.859,
+   "precision_seguras": 0.906
+  },
+  {
+   "objetivo_precision": 0.95,
+   "umbral": 0.37,
+   "cobertura": 0.645,
+   "precision_seguras": 0.952
+  }
+ ],
+ "por_conjunto": {
+  "validación · todas": {
+   "grabaciones": 448,
+   "top1_sin_umbral": 0.837,
+   "seguras": 385,
+   "cobertura": 0.859,
+   "precision_seguras": 0.906,
+   "errores_con_foto": 36,
+   "no_seguras": 63,
+   "top3_no_seguras": 0.714,
+   "sin_clase": 0,
+   "sin_clase_atajadas": 0
+  },
+  "validación · completa": {
+   "grabaciones": 364,
+   "top1_sin_umbral": 0.863,
+   "seguras": 314,
+   "cobertura": 0.863,
+   "precision_seguras": 0.93,
+   "errores_con_foto": 22,
+   "no_seguras": 50,
+   "top3_no_seguras": 0.7,
+   "sin_clase": 0,
+   "sin_clase_atajadas": 0
+  },
+  "prueba · no vista": {
+   "grabaciones": 145,
+   "top1_sin_umbral": 0.793,
+   "seguras": 117,
+   "cobertura": 0.807,
+   "precision_seguras": 0.906,
+   "errores_con_foto": 11,
+   "no_seguras": 28,
+   "top3_no_seguras": 0.75,
+   "sin_clase": 0,
+   "sin_clase_atajadas": 0
+  },
+  "prueba · completa": {
+   "grabaciones": 555,
+   "top1_sin_umbral": 0.811,
+   "seguras": 453,
+   "cobertura": 0.816,
+   "precision_seguras": 0.903,
+   "errores_con_foto": 44,
+   "no_seguras": 102,
+   "top3_no_seguras": 0.706,
+   "sin_clase": 0,
+   "sin_clase_atajadas": 0
+  },
+  "prueba · todas": {
+   "grabaciones": 655,
+   "top1_sin_umbral": 0.782,
+   "seguras": 524,
+   "cobertura": 0.8,
+   "precision_seguras": 0.884,
+   "errores_con_foto": 61,
+   "no_seguras": 131,
+   "top3_no_seguras": 0.672,
+   "sin_clase": 4,
+   "sin_clase_atajadas": 0
+  }
+ }
+}
