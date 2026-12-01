@@ -276,8 +276,32 @@ a { color: inherit; }
 }
 .link-btn:disabled { color: var(--muted); cursor: wait; }
 
+/* Grabar con el micrófono */
+.record { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; margin-top: 1rem; text-align: center; }
+.record-or { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.btn-record { background: var(--white); color: var(--loica); border: 2px solid var(--loica); }
+.btn-record:hover { background: #fbefec; }
+.btn-record.recording { background: var(--loica); color: var(--white); }
+.btn-record:disabled { border-color: #9aa8a0; color: var(--white); }
+.btn-record { display: inline-flex; align-items: center; gap: 0.55rem; }
+.rec-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: currentColor; flex: none; }
+.btn-record.recording .rec-dot { border-radius: 2px; animation: rec-blink 1s steps(2, start) infinite; }
+@keyframes rec-blink { to { opacity: 0.35; } }
+.record-live { display: flex; align-items: center; gap: 0.7rem; width: min(100%, 360px); }
+.record-time { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2.6rem; color: var(--loica); }
+.record-meter { flex: 1; height: 8px; border-radius: 99px; background: var(--sand-200); overflow: hidden; }
+.record-level {
+  height: 100%; width: 0; border-radius: inherit;
+  background: linear-gradient(90deg, var(--forest-500), var(--leaf) 70%, var(--loica));
+  transition: width 0.08s linear;
+}
+.record-max { font-size: 0.8rem; color: var(--muted); }
+.record-hint { margin: 0; max-width: 34rem; font-size: 0.85rem; color: var(--muted); }
+
 .file-info { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.file-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
 .file-name { margin: 0; font-weight: 600; word-break: break-all; }
+.download-link { color: var(--forest-600); font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
 .file-info audio { width: 100%; }
 .file-info .btn { align-self: flex-start; }
 

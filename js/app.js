@@ -2,6 +2,7 @@ import { decodeAudioFile } from "./audio.js";
 import { loadModel, predict, MODEL_INFO } from "./model.js";
 import { findTaxonByName, getTaxon, getRecentObservations } from "./inat.js";
 import { createSpectrogramView } from "./spectrogram.js";
+import { micSupport, startRecording, encodeMp3, MAX_SECONDS } from "./recorder.js";
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const SAMPLE_AUDIO = "assets/audio/chincol-ejemplo.mp3";
@@ -33,6 +34,12 @@ const els = {
   sightingsList: $("sightings-list"),
   sightingsLink: $("sightings-link"),
   alternatives: $("alternatives"),
+  recordBtn: $("record-btn"),
+  recordLabel: $("record-label"),
+  recordLive: $("record-live"),
+  recordTime: $("record-time"),
+  recordLevel: $("record-level"),
+  downloadLink: $("download-link"),
 };
 
 let currentFile = null;
@@ -86,6 +93,7 @@ async function init() {
   });
 
   els.sampleBtn.addEventListener("click", useSample);
+  els.recordBtn.addEventListener("click", toggleRecording);
   els.analyzeBtn.addEventListener("click", analyze);
 }
 
@@ -117,7 +125,7 @@ function renderSpeciesGrid(list) {
 // Empieza a descargar el modelo apenas hay un audio, sin esperar a "Analizar".
 function ensureModel() {
   return loadModel((loaded, total, fromCache) => {
-    if (modelReady) return;
+    if (modelReady || recording) return; // no tapar el aviso de grabación
     if (fromCache) setStatus("Cargando el modelo guardado…", "loading");
     else if (total) setStatus(`Descargando el modelo… ${Math.round((loaded / total) * 100)} %`, "loading");
     else setStatus(`Descargando el modelo… ${(loaded / 1e6).toFixed(1)} MB`, "loading");
@@ -136,7 +144,8 @@ function isMp3(file) {
   return file.type === "audio/mpeg" || file.type === "audio/mp3" || /\.mp3$/i.test(file.name);
 }
 
-function selectFile(file) {
+// decoded: audio ya decodificado a 48 kHz (grabaciones), para no volver a leer el MP3.
+function selectFile(file, decoded = null) {
   els.result.hidden = true;
 
   if (!isMp3(file)) {
@@ -153,11 +162,16 @@ function selectFile(file) {
   currentUrl = URL.createObjectURL(file);
   els.player.src = currentUrl;
   els.fileName.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+  els.downloadLink.hidden = !decoded;
+  if (decoded) {
+    els.downloadLink.href = currentUrl;
+    els.downloadLink.download = file.name;
+  }
   els.fileInfo.hidden = false;
   setStatus("");
 
   spectro.clear();
-  const audio = decodeAudioFile(file, MODEL_INFO.sampleRate);
+  const audio = decoded ? Promise.resolve(decoded) : decodeAudioFile(file, MODEL_INFO.sampleRate);
   currentAudio = audio;
   audio
     .then((decoded) => {
@@ -187,6 +201,100 @@ async function useSample() {
   } finally {
     els.sampleBtn.disabled = false;
   }
+}
+
+/* ---------- Grabación con el micrófono ---------- */
+
+let recording = null;
+
+async function toggleRecording() {
+  if (recording) return finishRecording();
+
+  const support = micSupport();
+  if (!support.ok) {
+    setStatus(
+      support.reason === "insecure"
+        ? "El micrófono solo funciona si la página se abre con https://."
+        : "Tu navegador no permite grabar audio. Prueba con Chrome, Edge, Firefox o Safari actualizados.",
+      "error"
+    );
+    return;
+  }
+
+  els.recordBtn.disabled = true;
+  try {
+    recording = await startRecording({
+      onLevel: (peak) => (els.recordLevel.style.width = `${Math.min(100, Math.sqrt(peak) * 100)}%`),
+      onTick: (s) => (els.recordTime.textContent = fmtClock(s)),
+      onLimit: () => finishRecording(),
+    });
+  } catch (err) {
+    console.error(err);
+    recording = null;
+    const denied = err?.name === "NotAllowedError" || err?.name === "SecurityError";
+    setStatus(
+      denied
+        ? "No hay permiso para usar el micrófono. Actívalo en la configuración del navegador (el ícono junto a la dirección) e inténtalo de nuevo."
+        : err?.name === "NotFoundError"
+          ? "No se encontró ningún micrófono."
+          : "No se pudo iniciar la grabación.",
+      "error"
+    );
+    return;
+  } finally {
+    els.recordBtn.disabled = false;
+  }
+
+  els.player.pause();
+  els.result.hidden = true;
+  els.recordBtn.classList.add("recording");
+  els.recordBtn.setAttribute("aria-pressed", "true");
+  els.recordLabel.textContent = "Detener grabación";
+  els.recordTime.textContent = "0:00";
+  els.recordLive.hidden = false;
+  setStatus(`Grabando… (máximo ${MAX_SECONDS / 60} minutos)`);
+}
+
+async function finishRecording() {
+  const rec = recording;
+  if (!rec) return;
+  recording = null;
+  els.recordBtn.disabled = true;
+  els.recordBtn.classList.remove("recording");
+  els.recordBtn.setAttribute("aria-pressed", "false");
+  els.recordLabel.textContent = "Grabar con el micrófono";
+  els.recordLive.hidden = true;
+  els.recordLevel.style.width = "0";
+  setStatus("Preparando tu grabación…", "loading");
+
+  try {
+    const blob = await rec.stop();
+    const decoded = await decodeAudioFile(blob, MODEL_INFO.sampleRate);
+    if (decoded.duration < 1) {
+      setStatus("La grabación quedó muy corta. Graba al menos unos segundos.", "error");
+      return;
+    }
+    const mp3 = await encodeMp3(decoded.samples, decoded.sampleRate);
+    const d = new Date(); // hora local
+    const pad = (n) => String(n).padStart(2, "0");
+    const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+    selectFile(new File([mp3], `birdsonar-grabacion-${stamp}.mp3`, { type: "audio/mpeg" }), decoded);
+    setStatus(
+      decoded.duration < 3
+        ? "Listo. Es una grabación corta: el modelo funciona mejor con 10 segundos o más."
+        : "Listo. Revisa el espectrograma y presiona «Analizar canto»."
+    );
+  } catch (err) {
+    console.error(err);
+    setStatus("No se pudo procesar la grabación. Inténtalo de nuevo.", "error");
+  } finally {
+    els.recordBtn.disabled = false;
+  }
+}
+
+function fmtClock(s) {
+  const t = Math.floor(s);
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
 
 /* ---------- Análisis ---------- */

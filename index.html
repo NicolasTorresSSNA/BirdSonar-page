@@ -157,8 +157,8 @@
         <p class="eyebrow eyebrow-dark">Pruébalo</p>
         <h2 class="section-title">¿Quién está cantando?</h2>
         <p class="section-lead">
-          Sube una grabación en MP3. El audio se procesa en tu propio navegador: no se envía a
-          ningún servidor. La primera vez se descarga el modelo (unos 36 MB); después queda
+          Sube una grabación en MP3 o graba el canto con el micrófono de tu teléfono o
+          computador. El audio se procesa en tu propio navegador: no se envía a ningún servidor. La primera vez se descarga el modelo (unos 36 MB); después queda
           guardado.
         </p>
 
@@ -175,13 +175,33 @@
             <span class="dropzone-hint">Tamaño máximo: 20 MB</span>
           </label>
 
+          <div class="record">
+            <span class="record-or">o</span>
+            <button id="record-btn" class="btn btn-record" type="button" aria-pressed="false">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span id="record-label">Grabar con el micrófono</span>
+            </button>
+            <div id="record-live" class="record-live" hidden>
+              <span id="record-time" class="record-time" aria-live="off">0:00</span>
+              <div class="record-meter" aria-hidden="true"><div id="record-level" class="record-level"></div></div>
+              <span class="record-max">máx. 2:00</span>
+            </div>
+            <p class="record-hint">
+              Acércate al ave, guarda silencio y graba al menos 10 segundos. Tu navegador te
+              pedirá permiso para usar el micrófono.
+            </p>
+          </div>
+
           <p class="sample-line">
             ¿No tienes una grabación?
             <button id="sample-btn" class="link-btn" type="button">Usa un canto de ejemplo (Chincol)</button>
           </p>
 
           <div id="file-info" class="file-info" hidden>
-            <p id="file-name" class="file-name"></p>
+            <div class="file-row">
+              <p id="file-name" class="file-name"></p>
+              <a id="download-link" class="download-link" href="#" download hidden>Descargar MP3</a>
+            </div>
             <audio id="audio-player" controls></audio>
             <figure id="spectro" class="spectro" hidden>
               <figcaption class="spectro-head">
